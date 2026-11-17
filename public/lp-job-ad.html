@@ -451,6 +451,11 @@ src="https://www.facebook.com/tr?id=1083376654248929&ev=PageView&noscript=1" /><
   <a class="m-apply" href="#apply">Apply Now</a>
 </div>
 
+<script>
+  // The GHL Meta Form may still redirect to the shared /thank-you. Mark this
+  // visit as a hiring application so /thank-you forwards it to /meta-thank-you.
+  try { localStorage.setItem('meta_apply_at', String(Date.now())); } catch (e) {}
+</script>
 <script src="https://link.advancedmarketers.co/js/form_embed.js"></script>
 </body>
 </html>
