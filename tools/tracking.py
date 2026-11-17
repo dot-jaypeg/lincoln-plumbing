@@ -108,9 +108,10 @@ MAIN_CALL_NUMBER = '(909)780-0887'
 GBP_CALL_LABEL = 'AW-16721660937/yy13COq3mpcdEImYwaU-'
 GBP_CALL_NUMBER = '(909)675-1272'
 META_PIXEL_ID = '1083376654248929'
-# Pages that report a Meta "Lead" on load: the page the GHL Meta Form redirects
-# to after a hiring application (/lp-job-ad -> /meta-thank-you).
-META_LEAD_PAGES = {'meta-thank-you'}
+# Meta standard event each page reports on load, after PageView. /meta-thank-you
+# is where hiring applications land (/lp-job-ad -> /meta-thank-you), so it
+# reports SubmitApplication (was Lead until 2026-11-17).
+META_PAGE_EVENTS = {'meta-thank-you': 'SubmitApplication'}
 # "Call from Ads" click-to-call conversion. Google's event snippet, verbatim, on
 # every page; a click on any tel: link reports it. Unlike the phone_conversion_number
 # configs above it swaps no numbers.
@@ -237,7 +238,8 @@ def head(slug=None):
 '''
     else:
         google += call_click(google) + '\n'
-    lead = "\nfbq('track', 'Lead');" if slug in META_LEAD_PAGES else ''
+    event = META_PAGE_EVENTS.get(slug)
+    lead = f"\nfbq('track', '{event}');" if event else ''
     out = f'''{HEAD_MARKER}
 {google}{gtm_snippet(slug)}
 <!-- Meta Pixel Code -->
@@ -266,8 +268,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id={META_PIXEL_ID}&ev=PageView&noscript=1" /></noscript>'''
-    if slug in META_LEAD_PAGES:
+    if slug in META_PAGE_EVENTS:
         out += f'''
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id={META_PIXEL_ID}&ev=Lead&noscript=1" /></noscript>'''
+src="https://www.facebook.com/tr?id={META_PIXEL_ID}&ev={META_PAGE_EVENTS[slug]}&noscript=1" /></noscript>'''
     return out
