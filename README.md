@@ -70,11 +70,15 @@ any paid LP (`LP_GTM_PAGES`), but they're in `EMAIL_SLUGS` in the builder, so th
 show the email line, 909-766-9716, instead of 909-765-0236. The emails that link to
 them are in `email-campaigns/` (see its README).
 
-Each LP with a form also has its own thank-you page, `/<slug>-thank-you`, showing
-only that LP's call line and firing the Google Ads lead conversion. They're built
-from `public/ga-thank-you.html` by `python3 tools/build-lp-thank-you.py` — re-run it
-after editing that page. Each LP's GHL form redirect has to point at its own page;
-`/ga-thank-you` stays as the shared fallback.
+Every form on the site, LPs included, sends the lead to the one shared
+`/thank-you` page. It fires the Google Ads lead conversion and shows (and pushes
+to GTM as `call_line`) the call line of the LP the lead came from, which the LP
+left in localStorage. The old per-LP pages (`/<slug>-thank-you`, e.g.
+`/toilet-overflow-thank-you`, `/drain-cleaning-special-thank-you`) and the old
+`/ga-thank-you` were retired on 2026-11-18 and 301 to `/thank-you` with the query
+string kept (`server.js`). So was `/meta-thank-you`, the hiring funnel's page:
+job applications from `/lp-job-ad` land on `/thank-you` too. `/thank-you` is the
+site's only thank-you page; don't add others.
 
 The `ga-` prefix on seven of them is inherited from the old site and is kept
 deliberately — do not "clean it up" without 301s in place.
@@ -114,10 +118,10 @@ place, `tools/tracking.py`:
 | Tag | ID | Where |
 |---|---|---|
 | Google Tag Manager | `GTM-NB7XCVVG` | every page except the paid landing pages |
-| Google Tag Manager (LPs) | `GTM-KF82PPKL` | the paid landing pages (`LP_GTM_PAGES` in `tools/tracking.py`, same set as `LP_SLUGS`), plus the two hand-written thank-you pages the GHL form redirects to, `/thank-you` and `/ga-thank-you` |
+| Google Tag Manager (LPs) | `GTM-KF82PPKL` | the paid landing pages (`LP_GTM_PAGES` in `tools/tracking.py`, same set as `LP_SLUGS`), plus `/thank-you`, where every lead form lands |
 | GA4 | `G-XL9X7ZMQ2J` | every page |
 | Google Ads | `AW-16721660937` | every page |
-| Meta Pixel | `1083376654248929` | every page, including `/thank-you`, `/ga-thank-you` and `/lp-door-hangers` (the last three by hand) |
+| Meta Pixel | `1083376654248929` | every page, including `/thank-you` and `/lp-door-hangers` (those two by hand) |
 
 On the legacy site the Meta Pixel was only on the paid-traffic pages; it now
 loads site-wide. The builders pick it up from `tools/tracking.py`.
@@ -192,8 +196,8 @@ funnel is a one-line change plus a rebuild.
 | Number | Shown on |
 |---|---|
 | **909-780-0887** — main line | the organic site: `/`, `/services`, `/gallery`, `/about`, `/contact`, the whole service tree, the service-location pages, `/blog/` and all 89 posts |
-| **909-765-0236** — Google Ads call-tracking line | the 13 paid landing pages: the 11 legacy LPs plus `/lp-job-ad` and `/meta-thank-you` |
-| **(909) 765-0236** on `/toilet-overflow` | `/toilet-overflow` and `/toilet-overflow-thank-you` show the LP line too since 2026-11-12 (they ran 909-280-7894, "AM \| LB \| Toilet Overflow \| Search", until then). Neither page carries a `phone_conversion_number` config of its own. GTM-KF82PPKL's "Calls from Website" tag for (909) 765-0236 fires on every page in that container, this one included. |
+| **909-765-0236** — Google Ads call-tracking line | the 12 paid landing pages: the 11 legacy LPs plus `/lp-job-ad` |
+| **(909) 765-0236** on `/toilet-overflow` | `/toilet-overflow` shows the LP line too since 2026-11-12 (they ran 909-280-7894, "AM \| LB \| Toilet Overflow \| Search", until then). It carries no a `phone_conversion_number` config of its own. GTM-KF82PPKL's "Calls from Website" tag for (909) 765-0236 fires on every page in that container, this one included. |
 
 This is what makes the Google Ads `phone_conversion_number` above work: it swaps
 the tracking number, which only ever appears on landing pages, so number
@@ -238,7 +242,7 @@ What it produces:
 | `/drains-and-sewers/` + children | 7 | " |
 | `/leak-detection/` + children | 7 | " |
 | `/service-locations/` + 8 cities × 5 services | 49 | " |
-| Utility pages | 6 | `/specials`, `/testimonials`, `/sitemap`, `/privacy-policy`, `/lp-job-ad`, `/meta-thank-you` |
+| Utility pages | 5 | `/specials`, `/testimonials`, `/sitemap`, `/privacy-policy`, `/lp-job-ad` |
 | Blog posts | 89 | root-level, e.g. `/how-hard-water-can-damage-your-plumbing…` |
 
 Things worth knowing about it:
@@ -265,8 +269,6 @@ Things worth knowing about it:
   `/drains-and-sewers/*` pages, so they now point at those. `/privacy-policy`
   never had any policy text — it carries a visible **[PLACEHOLDER]** block that
   needs real copy before launch.
-- `/meta-thank-you` is kept `noindex`, as it was on the legacy site, and carries
-  no quote form — it's a confirmation page.
 - **`/lp-job-ad` is the hiring LP for the Meta recruiting ads**, hand-built in
   `public/lp-job-ad.html` (deleted 2026-09 as unused, rebuilt 2026-11-17). It is
   not generated. Edit it directly; `build-legacy-all.py` skips it. It keeps the
@@ -275,9 +277,8 @@ Things worth knowing about it:
   load `/css/style.css`. Its application form
   is the GHL "Meta Form" iframe (`dxqfiiA9bB1OLTNaNnRx`, with resume upload), not
   the site's native lead form, because this form collects job applications, not service leads.
-  Applicants should land on `/meta-thank-you`. **That redirect is set in GHL on the form,
-  not in this repo.** As of 2026-11-17 the form redirects to `/thank-you`, which fires
-  the Google Ads lead conversion, so it needs changing in GHL. The legacy page's two
+  Applicants land on `/thank-you`, the site's only thank-you page (the redirect
+  is set in GHL on the form, not in this repo). The legacy page's two
   hiring videos were already 404, so a crew photo fills the video slot (the
   old video gate is dropped). Add them back when the footage turns up. Pay is listed as "competitive, based on experience"; add a range once the client confirms one.
 
@@ -311,8 +312,7 @@ It posts JSON **straight from the browser to Lincoln's GHL inbound webhook**
   `referrer`. The latest ad-tagged landing replaces stored attribution; it expires
   after 90 days.
 - **On a 2xx** it pushes `generate_lead` (with `event_id`) and sends the visitor to
-  the form's `data-thank-you` page: `/<slug>-thank-you` for an LP that has one,
-  otherwise `/thank-you`. Those pages fire the Google Ads lead conversion. On any
+  the form's `data-thank-you` page, which is `/thank-you` for every form. It fires the Google Ads lead conversion. On any
   failure the visitor stays put and sees the phone number.
 - Honeypot field `company_website`; `form_start` is pushed on first input.
 

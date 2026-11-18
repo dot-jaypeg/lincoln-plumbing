@@ -34,7 +34,9 @@ REPO_META = (json.load(open(os.path.join(REPO_POSTS, '_meta.json')))
 # pages this site already owns with its own copy, or that the LP builder made
 # lp-job-ad is hand-built (public/lp-job-ad.html, reactivated 2026-11-17 for the
 # Meta hiring ads); the generic importer would flatten it, so don't regenerate it.
-SKIP = {'', 'about', 'contact', 'blog', 'lp-job-ad'} | set(lp.PAGES.keys())
+# meta-thank-you was retired 2026-11-18 (/thank-you is the only thank-you
+# page; server.js 301s it), so it isn't generated either.
+SKIP = {'', 'about', 'contact', 'blog', 'lp-job-ad', 'meta-thank-you'} | set(lp.PAGES.keys())
 
 # hero photo per top-level area
 HERO = {

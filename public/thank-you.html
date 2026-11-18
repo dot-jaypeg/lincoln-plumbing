@@ -2,26 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>
-  // Hiring applications from /lp-job-ad belong on /meta-thank-you (Meta
-  // SubmitApplication event, hiring copy). Until the GHL Meta Form redirects there itself, send
-  // them on before any tag here loads, so they don't count as a customer lead.
-  (function () {
-    try {
-      var at = Number(localStorage.getItem('meta_apply_at'));
-      // call_line is overwritten by any other LP visited since, so a later
-      // customer quote from another LP stays here.
-      if (at && Date.now() - at < 2 * 60 * 60 * 1000 &&
-          localStorage.getItem('call_line') === '909-769-0563') {
-        localStorage.removeItem('meta_apply_at');
-        location.replace('/meta-thank-you' + location.search + location.hash);
-        // Stop parsing so none of the tags below load (window.stop() would
-        // cancel the redirect too).
-        document.write('<plaintext style="display:none">');
-      }
-    } catch (e) {}
-  })();
-</script>
 <!-- Google Ads call line -->
 <script>
   // Every paid LP's GHL form redirects here, so this page has no call line of
@@ -29,7 +9,7 @@
   // in localStorage (tools/tracking.py). Pushed before GTM loads so the call
   // tags in GTM-KF82PPKL, which trigger on call_line, see it on the first event.
   var CALL_LINES = {
-    '909-765-0236': 'tel:19097650236',
+    '909-765-0236': 'tel:+19097650236',
     '909-280-7894': 'tel:+19092807894',
     '909-766-9716': 'tel:+19097669716',
     '909-769-0563': 'tel:+19097690563'
@@ -183,7 +163,7 @@ src="https://www.facebook.com/tr?id=1083376654248929&ev=PageView&noscript=1" /><
     <h1>You're All Set. <span class="hl">Help Is On The Way</span></h1>
     <p class="lede">Thanks for reaching out to Lincoln Plumbing &amp; Rooter. Your request just landed in our inbox and a real person from our team will be calling you back shortly.</p>
     <div class="confirm-ctas">
-      <a href="tel:19097650236" class="btn btn-primary" id="call-cta">Call (909) 765-0236 Now</a>
+      <a href="tel:+19097650236" class="btn btn-primary" id="call-cta">Call (909) 765-0236 Now</a>
       <a href="/" class="btn btn-secondary">Back To Home</a>
     </div>
     <script>
