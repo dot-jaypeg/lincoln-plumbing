@@ -45,6 +45,15 @@ app.use((req, res, next) => {
     return res.redirect(301, pathname.slice(0, -'.html'.length) + suffix);
   }
 
+  // Every lead form lands on /thank-you. The old per-LP thank-you pages
+  // (/drain-cleaning-thank-you, /toilet-overflow-thank-you, ... and the old
+  // shared /ga-thank-you) 301 there, keeping the query string. /meta-thank-you
+  // is the hiring funnel's page and stays.
+  const ty = pathname.replace(/\/$/, '').match(/^\/([a-z0-9-]+)-thank-you$/);
+  if (ty && ty[1] !== 'meta') {
+    return res.redirect(301, `/thank-you${suffix}`);
+  }
+
   // The ten posts that were rewritten for this site used to live at
   // /blog/<slug>; they are now served at the legacy root-level slug.
   const post = pathname.match(/^\/blog\/(.+)$/);

@@ -147,12 +147,10 @@ SERVICES = ['Water Heater', 'Drain Cleaning / Hydrojetting', 'Sewer Line / Slab 
 
 
 def thank_you(slug=None):
-    """Where a successful lead goes. Paid LPs with their own thank-you page
-    (tools/build-lp-thank-you.py) use it, so the conversion fires with that
-    page's call line; everything else uses /thank-you."""
-    slug = slug if slug is not None else _page
-    if slug and os.path.exists(os.path.join(PUBLIC, f'{slug}-thank-you.html')):
-        return f'/{slug}-thank-you'
+    """Where a successful lead goes: /thank-you, for every form on the site.
+    It shows (and reports to GTM) the call line of the LP the lead came from,
+    which the LP left in localStorage. The old per-LP /<slug>-thank-you pages
+    301 there (server.js)."""
     return '/thank-you'
 
 

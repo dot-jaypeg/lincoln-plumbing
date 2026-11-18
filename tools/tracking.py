@@ -84,8 +84,7 @@ def call_line(slug=None):
 
 
 # Hard-coded Google Ads call configs that Google asked for on individual LPs, on
-# top of GTM-KF82PPKL. Each page swaps only its own line. /ga-thank-you is
-# hand-written and carries its own copy plus the lead-form conversion event.
+# top of GTM-KF82PPKL. Each page swaps only its own line.
 LP_ADS_CALL_CONFIGS = {
     'ga-plumbing-services': ('AW-16721660937/BQtCCIjq9NUcEImYwaU-', '(909)765-0236'),
 }

@@ -70,11 +70,14 @@ any paid LP (`LP_GTM_PAGES`), but they're in `EMAIL_SLUGS` in the builder, so th
 show the email line, 909-766-9716, instead of 909-765-0236. The emails that link to
 them are in `email-campaigns/` (see its README).
 
-Each LP with a form also has its own thank-you page, `/<slug>-thank-you`, showing
-only that LP's call line and firing the Google Ads lead conversion. They're built
-from `public/ga-thank-you.html` by `python3 tools/build-lp-thank-you.py` — re-run it
-after editing that page. Each LP's GHL form redirect has to point at its own page;
-`/ga-thank-you` stays as the shared fallback.
+Every form on the site, LPs included, sends the lead to the one shared
+`/thank-you` page. It fires the Google Ads lead conversion and shows (and pushes
+to GTM as `call_line`) the call line of the LP the lead came from, which the LP
+left in localStorage. The old per-LP pages (`/<slug>-thank-you`, e.g.
+`/toilet-overflow-thank-you`, `/drain-cleaning-special-thank-you`) and the old
+`/ga-thank-you` were retired on 2026-11-18 and 301 to `/thank-you` with the query
+string kept (`server.js`). Don't add per-LP thank-you pages back. The one
+exception is `/meta-thank-you`, where hiring applications from `/lp-job-ad` land.
 
 The `ga-` prefix on seven of them is inherited from the old site and is kept
 deliberately — do not "clean it up" without 301s in place.
@@ -114,10 +117,10 @@ place, `tools/tracking.py`:
 | Tag | ID | Where |
 |---|---|---|
 | Google Tag Manager | `GTM-NB7XCVVG` | every page except the paid landing pages |
-| Google Tag Manager (LPs) | `GTM-KF82PPKL` | the paid landing pages (`LP_GTM_PAGES` in `tools/tracking.py`, same set as `LP_SLUGS`), plus the two hand-written thank-you pages the GHL form redirects to, `/thank-you` and `/ga-thank-you` |
+| Google Tag Manager (LPs) | `GTM-KF82PPKL` | the paid landing pages (`LP_GTM_PAGES` in `tools/tracking.py`, same set as `LP_SLUGS`), plus `/thank-you`, where every lead form lands |
 | GA4 | `G-XL9X7ZMQ2J` | every page |
 | Google Ads | `AW-16721660937` | every page |
-| Meta Pixel | `1083376654248929` | every page, including `/thank-you`, `/ga-thank-you` and `/lp-door-hangers` (the last three by hand) |
+| Meta Pixel | `1083376654248929` | every page, including `/thank-you` and `/lp-door-hangers` (those two by hand) |
 
 On the legacy site the Meta Pixel was only on the paid-traffic pages; it now
 loads site-wide. The builders pick it up from `tools/tracking.py`.
@@ -311,8 +314,7 @@ It posts JSON **straight from the browser to Lincoln's GHL inbound webhook**
   `referrer`. The latest ad-tagged landing replaces stored attribution; it expires
   after 90 days.
 - **On a 2xx** it pushes `generate_lead` (with `event_id`) and sends the visitor to
-  the form's `data-thank-you` page: `/<slug>-thank-you` for an LP that has one,
-  otherwise `/thank-you`. Those pages fire the Google Ads lead conversion. On any
+  the form's `data-thank-you` page, which is `/thank-you` for every form. It fires the Google Ads lead conversion. On any
   failure the visitor stays put and sees the phone number.
 - Honeypot field `company_website`; `form_start` is pushed on first input.
 
