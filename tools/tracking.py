@@ -18,7 +18,7 @@ LP_GTM_PAGES = {
     'ga-plumbing-services', 'sewer-lines', 'ga-tankless-water-heaters', 'ga-testimonials',
     'ga-water-heater', 'ga-about-us', 'ga-contact', 'drain-cleaning',
     'ga-garbage-disposal-services', 'hydrojetting', 'ga-leak-detection', 'toilet-overflow',
-    'drain-cleaning-special', 'lp-job-ad', 'meta-thank-you',
+    'drain-cleaning-special', 'lp-job-ad',
     # Email-campaign offer pages (EMAIL_SLUGS in build-legacy-lps.py). Not in
     # LP_SLUGS, since they show the email line, but tracked like any other LP.
     'holiday-plumbing-prep', 'water-heater-checkup', 'plumbing-checkup', 'refer-a-neighbor',
@@ -75,7 +75,6 @@ LP_CALL_LINES = {
     # Meta hiring funnel's own line, given 2026-11-18. GTM-KF82PPKL has no call
     # tag for it yet.
     'lp-job-ad': '909-769-0563',
-    'meta-thank-you': '909-769-0563',
 }
 
 
@@ -107,10 +106,10 @@ MAIN_CALL_NUMBER = '(909)780-0887'
 GBP_CALL_LABEL = 'AW-16721660937/yy13COq3mpcdEImYwaU-'
 GBP_CALL_NUMBER = '(909)675-1272'
 META_PIXEL_ID = '1083376654248929'
-# Meta standard event each page reports on load, after PageView. /meta-thank-you
-# is where hiring applications land (/lp-job-ad -> /meta-thank-you), so it
-# reports SubmitApplication (was Lead until 2026-11-17).
-META_PAGE_EVENTS = {'meta-thank-you': 'SubmitApplication'}
+# Meta standard event a page reports on load, after PageView. Empty since
+# /meta-thank-you (SubmitApplication) was retired on 2026-11-18: /thank-you is
+# the site's one thank-you page.
+META_PAGE_EVENTS = {}
 # "Call from Ads" click-to-call conversion. Google's event snippet, verbatim, on
 # every page; a click on any tel: link reports it. Unlike the phone_conversion_number
 # configs above it swaps no numbers.

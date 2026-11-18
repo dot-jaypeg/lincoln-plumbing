@@ -76,8 +76,9 @@ to GTM as `call_line`) the call line of the LP the lead came from, which the LP
 left in localStorage. The old per-LP pages (`/<slug>-thank-you`, e.g.
 `/toilet-overflow-thank-you`, `/drain-cleaning-special-thank-you`) and the old
 `/ga-thank-you` were retired on 2026-11-18 and 301 to `/thank-you` with the query
-string kept (`server.js`). Don't add per-LP thank-you pages back. The one
-exception is `/meta-thank-you`, where hiring applications from `/lp-job-ad` land.
+string kept (`server.js`). So was `/meta-thank-you`, the hiring funnel's page:
+job applications from `/lp-job-ad` land on `/thank-you` too. `/thank-you` is the
+site's only thank-you page; don't add others.
 
 The `ga-` prefix on seven of them is inherited from the old site and is kept
 deliberately — do not "clean it up" without 301s in place.
@@ -195,8 +196,8 @@ funnel is a one-line change plus a rebuild.
 | Number | Shown on |
 |---|---|
 | **909-780-0887** — main line | the organic site: `/`, `/services`, `/gallery`, `/about`, `/contact`, the whole service tree, the service-location pages, `/blog/` and all 89 posts |
-| **909-765-0236** — Google Ads call-tracking line | the 13 paid landing pages: the 11 legacy LPs plus `/lp-job-ad` and `/meta-thank-you` |
-| **(909) 765-0236** on `/toilet-overflow` | `/toilet-overflow` and `/toilet-overflow-thank-you` show the LP line too since 2026-11-12 (they ran 909-280-7894, "AM \| LB \| Toilet Overflow \| Search", until then). Neither page carries a `phone_conversion_number` config of its own. GTM-KF82PPKL's "Calls from Website" tag for (909) 765-0236 fires on every page in that container, this one included. |
+| **909-765-0236** — Google Ads call-tracking line | the 12 paid landing pages: the 11 legacy LPs plus `/lp-job-ad` |
+| **(909) 765-0236** on `/toilet-overflow` | `/toilet-overflow` shows the LP line too since 2026-11-12 (they ran 909-280-7894, "AM \| LB \| Toilet Overflow \| Search", until then). It carries no a `phone_conversion_number` config of its own. GTM-KF82PPKL's "Calls from Website" tag for (909) 765-0236 fires on every page in that container, this one included. |
 
 This is what makes the Google Ads `phone_conversion_number` above work: it swaps
 the tracking number, which only ever appears on landing pages, so number
@@ -241,7 +242,7 @@ What it produces:
 | `/drains-and-sewers/` + children | 7 | " |
 | `/leak-detection/` + children | 7 | " |
 | `/service-locations/` + 8 cities × 5 services | 49 | " |
-| Utility pages | 6 | `/specials`, `/testimonials`, `/sitemap`, `/privacy-policy`, `/lp-job-ad`, `/meta-thank-you` |
+| Utility pages | 5 | `/specials`, `/testimonials`, `/sitemap`, `/privacy-policy`, `/lp-job-ad` |
 | Blog posts | 89 | root-level, e.g. `/how-hard-water-can-damage-your-plumbing…` |
 
 Things worth knowing about it:
@@ -268,8 +269,6 @@ Things worth knowing about it:
   `/drains-and-sewers/*` pages, so they now point at those. `/privacy-policy`
   never had any policy text — it carries a visible **[PLACEHOLDER]** block that
   needs real copy before launch.
-- `/meta-thank-you` is kept `noindex`, as it was on the legacy site, and carries
-  no quote form — it's a confirmation page.
 - **`/lp-job-ad` is the hiring LP for the Meta recruiting ads**, hand-built in
   `public/lp-job-ad.html` (deleted 2026-09 as unused, rebuilt 2026-11-17). It is
   not generated. Edit it directly; `build-legacy-all.py` skips it. It keeps the
@@ -278,9 +277,8 @@ Things worth knowing about it:
   load `/css/style.css`. Its application form
   is the GHL "Meta Form" iframe (`dxqfiiA9bB1OLTNaNnRx`, with resume upload), not
   the site's native lead form, because this form collects job applications, not service leads.
-  Applicants should land on `/meta-thank-you`. **That redirect is set in GHL on the form,
-  not in this repo.** As of 2026-11-17 the form redirects to `/thank-you`, which fires
-  the Google Ads lead conversion, so it needs changing in GHL. The legacy page's two
+  Applicants land on `/thank-you`, the site's only thank-you page (the redirect
+  is set in GHL on the form, not in this repo). The legacy page's two
   hiring videos were already 404, so a crew photo fills the video slot (the
   old video gate is dropped). Add them back when the footage turns up. Pay is listed as "competitive, based on experience"; add a range once the client confirms one.
 
