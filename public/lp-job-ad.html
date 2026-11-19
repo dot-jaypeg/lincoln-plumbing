@@ -174,6 +174,40 @@
   }
   .contact-row a:hover{color:var(--orange-2);}
 
+  /* ---------- VSL (the application unlocks when it has played to the end) ---------- */
+  .vsl-section{background:var(--paper);}
+  .vsl-frame{max-width:960px; margin:0 auto; background:#111; border:2px solid #1c1c1c; border-radius:10px; overflow:hidden;
+    box-shadow:10px 10px 0 var(--rust);}
+  .vsl-frame video{width:100%; height:auto; aspect-ratio:16/9; background:#111;}
+  .vsl-status{max-width:960px; margin:26px auto 0; display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:space-between;}
+  .vsl-meter{flex:1 1 260px; height:10px; border-radius:6px; background:#ddd3bd; overflow:hidden;}
+  .vsl-meter span{display:block; height:100%; width:0; background:var(--orange); transition:width .3s linear;}
+  .vsl-note{font-family:'Barlow Condensed', sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; font-size:16px; color:#1c1c1c;}
+  .vsl-note b{color:#b0560b;}
+  .is-unlocked .vsl-meter span{width:100% !important; background:#3f7d4a;}
+
+  /* Apply section: a "watch first" card until the video ends, then the button that opens the application. */
+  .apply-gate{max-width:620px; margin:0 auto; text-align:center; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12);
+    border-radius:12px; padding:36px 28px;}
+  .apply-gate p{color:#e9e6de; font-size:17px; line-height:1.6; margin-bottom:24px;}
+  .apply-gate .lock{font-size:34px; margin-bottom:10px;}
+  .apply-ready{display:none;}
+  .is-unlocked .apply-locked{display:none;}
+  .is-unlocked .apply-ready{display:block;}
+
+  /* Application pop-up */
+  .apply-dialog{width:min(640px, calc(100vw - 24px)); max-height:calc(100svh - 24px); margin:auto; padding:0; border:none; border-radius:12px;
+    border-top:5px solid var(--orange); background:#fff; box-shadow:0 30px 80px -10px rgba(0,0,0,.8); overflow:auto;}
+  .apply-dialog::backdrop{background:rgba(10,10,10,.78);}
+  .apply-dialog .dlg-head{position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:14px 14px 14px 22px; background:#1c1c1c; color:#fff;}
+  .apply-dialog .dlg-head h2{font-family:'Anton', sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.5px; font-size:24px;}
+  .apply-dialog .dlg-close{width:44px; height:44px; border:none; border-radius:6px; background:#2c2c2c; color:#fff; font-size:26px; line-height:1; cursor:pointer;}
+  .apply-dialog .dlg-close:hover{background:#3a3a3a;}
+  .apply-dialog iframe{width:100%; min-height:760px; border:none; display:block;}
+  .apply-dialog .dlg-foot{padding:14px 22px 18px; text-align:center; font-size:15px; color:var(--muted-paper);}
+  .apply-dialog .dlg-foot a{color:#1c1c1c; font-weight:700;}
+
   /* ---------- FOOTER ---------- */
   footer{background:#111; color:#a39e91; padding:30px 0 34px; text-align:center; font-size:13px; line-height:1.7;}
   footer b{color:#cfcfcf;}
@@ -210,14 +244,14 @@
     .sec-head{margin-bottom:32px;}
     .perk-grid{grid-template-columns:1fr; gap:12px;}
     .ticket-row{grid-template-columns:1fr; gap:2px; padding:11px 0;}
-    .ticket{box-shadow:6px 6px 0 var(--rust);}
+    .ticket, .vsl-frame{box-shadow:6px 6px 0 var(--rust);}
     .fit-card{padding:24px 22px 22px 72px;}
     .fit-num{left:22px; font-size:30px;}
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
     .ticker{animation:none;}
-    .btn, .fit-card{transition:none;}
+    .btn, .fit-card, .vsl-meter span{transition:none;}
     .fit-card:hover{transform:none;}
   }
 </style>
@@ -317,16 +351,38 @@ src="https://www.facebook.com/tr?id=1083376654248929&ev=PageView&noscript=1" /><
       <h1 class="display">Build a real<br>career <span class="accent">under the pipe</span></h1>
       <p class="lede">We're a growing plumbing company looking for driven installers. New equipment, a take-home vehicle, real benefits, and a team that watches out for each other.</p>
       <div class="hero-ctas">
-        <a href="#apply" class="btn">Apply Now →</a>
-        <span class="sub">Takes 2 minutes</span>
+        <a href="#vsl" class="btn">Watch the Video →</a>
+        <span class="sub">Watch it through to unlock the 2-minute application</span>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ================= VSL =================
+     The application only opens once this video has played to the end (script at the bottom).
+     Source: "Vsl Installer.mp4" from Google Drive, re-encoded to 720p H.264 (~2.2 Mbps). -->
+<section class="vsl-section section" id="vsl">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Watch This First</div>
+      <h2>Before you apply, <span class="accent">watch this</span></h2>
+      <p>About 90 seconds on the job, the crew and what we expect. The application opens as soon as the video ends.</p>
+    </div>
+    <div class="vsl-frame">
+      <video id="vsl-video" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture
+        poster="/images/vsl-installer-poster.jpg?v=375398dc05" width="1280" height="720"
+        aria-label="Installer hiring video from Lincoln Plumbing &amp; Rooter (captions are in the video)">
+        <source src="/video/vsl-installer.mp4?v=f358863ebf" type="video/mp4">
+      </video>
+    </div>
+    <div class="vsl-status">
+      <div class="vsl-meter" aria-hidden="true"><span id="vsl-meter"></span></div>
+      <p class="vsl-note" id="vsl-note" aria-live="polite">Application unlocks when the video ends</p>
+    </div>
+  </div>
+</section>
+
 <!-- ================= STRAIGHT FROM THE SHOP ================= -->
-<!-- The legacy page had two hiring videos above this copy (Hiring-AD.mp4, Hiring-VSL-2.mp4); both were already
-     404 on the old site. Add a <video> here when the footage turns up. -->
 <section class="shop-section section on-dark">
   <div class="wrap">
     <div class="sec-head">
@@ -420,16 +476,17 @@ src="https://www.facebook.com/tr?id=1083376654248929&ev=PageView&noscript=1" /><
     <div class="sec-head">
       <div class="eyebrow">Ready When You Are</div>
       <h2>Apply in <span class="accent">2 minutes</span></h2>
-      <p>Fill out the form below and someone from our team will follow up directly.</p>
+      <p>Watch the video, then fill out the short application and someone from our team will follow up directly.</p>
     </div>
-    <div class="form-shell">
-      <iframe src="https://link.advancedmarketers.co/widget/form/dxqfiiA9bB1OLTNaNnRx"
-        id="inline-dxqfiiA9bB1OLTNaNnRx"
-        data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value=""
-        data-activation-type="alwaysActivated" data-activation-value=""
-        data-deactivation-type="neverDeactivate" data-deactivation-value=""
-        data-form-name="Meta Form" data-height="760" data-layout-iframe-id="inline-dxqfiiA9bB1OLTNaNnRx"
-        data-form-id="dxqfiiA9bB1OLTNaNnRx" title="Job application form for Lincoln Plumbing &amp; Rooter"></iframe>
+    <div class="apply-gate apply-locked">
+      <div class="lock" aria-hidden="true">🔒</div>
+      <p>The application opens after you've watched the video all the way through.</p>
+      <a href="#vsl" class="btn">Watch the Video →</a>
+    </div>
+    <div class="apply-gate apply-ready">
+      <div class="lock" aria-hidden="true">✅</div>
+      <p>Thanks for watching. The application takes about 2 minutes.</p>
+      <button type="button" class="btn" data-open-apply>Open the Application →</button>
     </div>
     <div class="contact-row">
       <a href="tel:+19097690563">Or call +1 909-769-0563</a>
@@ -448,9 +505,95 @@ src="https://www.facebook.com/tr?id=1083376654248929&ev=PageView&noscript=1" /><
 
 <div class="mobile-bar">
   <a class="m-call" href="tel:+19097690563">+1 909-769-0563</a>
-  <a class="m-apply" href="#apply">Apply Now</a>
+  <a class="m-apply" href="#vsl" id="m-apply">Watch Video</a>
 </div>
 
+<!-- Application pop-up. The GHL iframe gets its src only once the VSL has ended. -->
+<dialog class="apply-dialog" id="apply-dialog" aria-labelledby="apply-dialog-title">
+  <div class="dlg-head">
+    <h2 id="apply-dialog-title">Apply in 2 minutes</h2>
+    <button type="button" class="dlg-close" data-close-apply aria-label="Close the application">×</button>
+  </div>
+  <iframe data-src="https://link.advancedmarketers.co/widget/form/dxqfiiA9bB1OLTNaNnRx"
+    id="inline-dxqfiiA9bB1OLTNaNnRx"
+    data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value=""
+    data-activation-type="alwaysActivated" data-activation-value=""
+    data-deactivation-type="neverDeactivate" data-deactivation-value=""
+    data-form-name="Meta Form" data-height="760" data-layout-iframe-id="inline-dxqfiiA9bB1OLTNaNnRx"
+    data-form-id="dxqfiiA9bB1OLTNaNnRx" title="Job application form for Lincoln Plumbing &amp; Rooter"></iframe>
+  <p class="dlg-foot">Questions first? <a href="tel:+19097690563">Call +1 909-769-0563</a></p>
+</dialog>
+
+<script>
+  // VSL gate: the application unlocks only after the whole video has played.
+  // Seeking ahead of what has been watched snaps back; a finished watch is
+  // remembered in this browser so a reload doesn't make them watch again.
+  (function () {
+    var KEY = 'lp_job_ad_vsl_done';
+    var video = document.getElementById('vsl-video');
+    var meter = document.getElementById('vsl-meter');
+    var note = document.getElementById('vsl-note');
+    var dialog = document.getElementById('apply-dialog');
+    var frame = document.getElementById('inline-dxqfiiA9bB1OLTNaNnRx');
+    var mApply = document.getElementById('m-apply');
+    var watched = 0, unlocked = false;
+
+    function loadForm() {
+      if (!frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
+    }
+    function openApply() {
+      if (!unlocked) { document.getElementById('vsl').scrollIntoView(); video.focus(); return; }
+      loadForm();
+      if (dialog.showModal) { if (!dialog.open) dialog.showModal(); }
+      else dialog.setAttribute('open', '');
+    }
+    function exitFullscreen() {
+      // The pop-up can't show over a fullscreen player (iPhone's native one included).
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+        else if (video.webkitDisplayingFullscreen && video.webkitExitFullscreen) video.webkitExitFullscreen();
+      } catch (e) {}
+    }
+    function unlock(popUp) {
+      unlocked = true;
+      if (popUp) exitFullscreen();
+      document.body.classList.add('is-unlocked');
+      note.innerHTML = 'Video complete. <b>The application is open.</b>';
+      mApply.textContent = 'Apply Now';
+      mApply.setAttribute('href', '#apply');
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      loadForm();
+      if (popUp) openApply();
+    }
+
+    video.addEventListener('timeupdate', function () {
+      // Count normal playback only (timeupdate fires every ~0.25-1 s); a jump
+      // bigger than that is a seek, which the handler below snaps back.
+      var step = 3 * Math.max(1, video.playbackRate);
+      if (!video.seeking && video.currentTime > watched && video.currentTime - watched < step) watched = video.currentTime;
+      if (video.duration && !unlocked) meter.style.width = Math.min(100, watched / video.duration * 100) + '%';
+    });
+    video.addEventListener('seeking', function () {
+      if (!unlocked && video.currentTime > watched + 1) video.currentTime = watched;
+    });
+    video.addEventListener('ended', function () {
+      if (!unlocked && video.duration && watched >= video.duration - 2) unlock(true);
+      else if (unlocked) openApply();
+    });
+
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-open-apply], [data-close-apply], a[href="#apply"]');
+      if (!t) return;
+      if (t.hasAttribute('data-close-apply')) { dialog.close ? dialog.close() : dialog.removeAttribute('open'); return; }
+      if (t.hasAttribute('data-open-apply') || (unlocked && t === mApply)) { e.preventDefault(); openApply(); }
+    });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog && dialog.close) dialog.close(); });
+
+    var done = false;
+    try { done = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (done) unlock(false);
+  })();
+</script>
 <script src="https://link.advancedmarketers.co/js/form_embed.js"></script>
 </body>
 </html>
