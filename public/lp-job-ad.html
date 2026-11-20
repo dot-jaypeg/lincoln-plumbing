@@ -544,6 +544,8 @@ src="https://www.facebook.com/tr?id=1083376654248929&ev=PageView&noscript=1" /><
     function openApply() {
       if (!unlocked) { document.getElementById('vsl').scrollIntoView(); video.focus(); return; }
       loadForm();
+      // Lets /thank-you report SubmitApplication for this applicant only.
+      try { localStorage.setItem('job_apply_at', String(Date.now())); } catch (e) {}
       if (dialog.showModal) { if (!dialog.open) dialog.showModal(); }
       else dialog.setAttribute('open', '');
     }
