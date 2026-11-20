@@ -41,6 +41,18 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1083376654248929');
 fbq('track', 'PageView');
+// Job applications (/lp-job-ad) land here too. Report SubmitApplication only
+// for them: /lp-job-ad marks the visit when its application opens, and its
+// call line must still be the last LP line stored (any other LP overwrites
+// it), so customer leads from the plumbing LPs never count as applications.
+try {
+  var applyAt = Number(localStorage.getItem('job_apply_at'));
+  if (applyAt && Date.now() - applyAt < 2 * 60 * 60 * 1000 &&
+      localStorage.getItem('call_line') === '909-769-0563') {
+    fbq('track', 'SubmitApplication');
+    localStorage.removeItem('job_apply_at');
+  }
+} catch (e) {}
 </script>
 <!-- End Meta Pixel Code -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
