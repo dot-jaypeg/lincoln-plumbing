@@ -64,6 +64,13 @@ icon cards, real job photos, reviews and a call-me-back form (modelled on Octo's
 in generated art; with no `coupon.image` the coupon is drawn in HTML. First one:
 `/drain-cleaning-special` ($39 drain cleaning).
 
+**Emergency LPs** (`/emergency-plumber`, `/burst-pipe-repair`, `/gas-leak-repair`,
+`/emergency-leak-detection`, Dec 2026) use the service-LP template with a few optional
+keys in `content/new-lps.json`: `form_title` and `cta_short` change the form and button
+wording, `service_default` preselects the form's service, and `no_finance` drops the
+GoodLeap band. They're in `EMERGENCY_SLUGS`, so they cross-link each other. Their Google
+Ads keywords, ads and settings are in `content/ads/` (`emergency-campaigns.md`).
+
 **Email offer pages** (`/holiday-plumbing-prep`, `/water-heater-checkup`,
 `/plumbing-checkup`, `/refer-a-neighbor`) are built the same way and tracked like
 any paid LP (`LP_GTM_PAGES`), but they're in `EMAIL_SLUGS` in the builder, so they

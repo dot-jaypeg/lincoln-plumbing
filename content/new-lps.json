@@ -860,5 +860,672 @@
       "form_sub": "Tell us what's going on and we'll call you right back.",
       "promo": "$39 Drain Cleaning"
     }
+  },
+  "emergency-plumber": {
+    "slug": "emergency-plumber",
+    "title": "24/7 Emergency Plumber in San Bernardino | Lincoln Plumbing",
+    "description": "Emergency plumber in San Bernardino and the Inland Empire, open 24/7 with same-day service. Licensed and insured, upfront pricing. Call 909-765-0236.",
+    "hero": {
+      "badges": [
+        "✓ Open 24/7",
+        "✓ Same-Day Service",
+        "✓ Licensed & Insured"
+      ],
+      "h1_lines": [
+        "Plumbing Emergency?",
+        "We Come Out Today."
+      ],
+      "lede": "Burst pipe, sewage backing up, a leaking water heater or a gas smell. Call Lincoln Plumbing & Rooter any hour and a licensed plumber comes out the same day, anywhere in San Bernardino and the Inland Empire.",
+      "stats": [
+        {
+          "value": "24/7",
+          "label": "Emergency Line"
+        },
+        {
+          "value": "Same Day",
+          "label": "Service"
+        },
+        {
+          "value": "5★",
+          "label": "Customer Rated"
+        }
+      ]
+    },
+    "ticker": [
+      "🚨 24/7 Emergency Plumbing",
+      "💧 Burst Pipes",
+      "🔥 Gas Leaks",
+      "🚽 Sewer Backups",
+      "🔍 Leak Detection",
+      "⏱️ Same-Day Service"
+    ],
+    "signs": {
+      "eyebrow": "Call Us Now If",
+      "h2": "What Counts As A Plumbing Emergency",
+      "sub": "If any of these is happening, don't wait until Monday. Call 909-765-0236.",
+      "cards": [
+        {
+          "title": "A Burst Or Leaking Pipe",
+          "body": "Water spraying, a ceiling dripping or a wet slab. Every minute it runs soaks more drywall, flooring and subfloor."
+        },
+        {
+          "title": "You Smell Gas",
+          "body": "A rotten-egg smell or hissing near a gas line. Get everyone outside first, then call."
+        },
+        {
+          "title": "Sewage Coming Up",
+          "body": "Toilets, tubs or floor drains backing up at once usually means the main sewer line is blocked."
+        },
+        {
+          "title": "Water Heater Leaking",
+          "body": "A puddle under the tank or no hot water at all. A leaking tank can let go without warning."
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Water Everywhere?",
+      "h2": "Do This First, Then Call Us",
+      "sub": "Two minutes now can save your floors and the ceiling below.",
+      "cards": [
+        {
+          "classes": "compare-card",
+          "title": "While You Wait",
+          "items": [
+            "Shut off the main water valve, where the line enters the house or at the meter by the street",
+            "Turn off the water heater if the leak is near it",
+            "Keep people and pets away from water near outlets or appliances",
+            "Smell gas? Leave the house and call your gas company or 911 from outside"
+          ]
+        },
+        {
+          "classes": "compare-card highlight",
+          "title": "Call Lincoln Plumbing & Rooter",
+          "items": [
+            "Open 24 hours a day, 7 days a week, holidays included",
+            "Same-day service across San Bernardino and the Inland Empire",
+            "Upfront pricing before any work starts",
+            "Licensed and insured, Contractor License #1111400"
+          ]
+        }
+      ]
+    },
+    "how": {
+      "eyebrow": "What Happens Next",
+      "h2": "How It Works",
+      "sub": "",
+      "cards": [
+        {
+          "num": "1",
+          "title": "Call Or Send The Form",
+          "body": "Tell us what's happening and where. We get a licensed plumber headed your way, day or night."
+        },
+        {
+          "num": "2",
+          "title": "We Stop The Damage",
+          "body": "First we stop the water or make the gas line safe. Then we find out what failed and why."
+        },
+        {
+          "num": "3",
+          "title": "Price First, Then The Fix",
+          "body": "You get the price before we start. We make the repair, test it and show you the work."
+        }
+      ]
+    },
+    "why": {
+      "eyebrow": "Why Lincoln",
+      "h2": "Why Inland Empire Homeowners Call Lincoln",
+      "sub": "",
+      "cards": [
+        {
+          "icon": "⚡",
+          "title": "Same-Day Response",
+          "body": "Emergencies don't keep business hours. We answer nights, weekends and holidays."
+        },
+        {
+          "icon": "💵",
+          "title": "Upfront Pricing",
+          "body": "You hear the price before we start. No surprise charges on the invoice."
+        },
+        {
+          "icon": "📋",
+          "title": "Licensed & Insured",
+          "body": "California Contractor License #1111400, fully insured on every job."
+        }
+      ]
+    },
+    "testimonial": {
+      "quote": "\"My water heater went out and we needed someone dispatched out ASAP. … Their response time and prices were unbeatable.\"",
+      "who": "Michael V."
+    },
+    "area": {
+      "eyebrow": "Where We Work",
+      "h2": "Emergency Plumbing Across The Inland Empire",
+      "sub": "Lincoln Plumbing & Rooter answers emergency calls for homes and businesses from our shop on Waterman Ave in San Bernardino.",
+      "chips": [
+        "San Bernardino",
+        "Riverside",
+        "Rancho Cucamonga",
+        "Fontana",
+        "Redlands",
+        "Highland"
+      ]
+    },
+    "quote_cta": {
+      "eyebrow": "Need Help Now?",
+      "h2": "Request Emergency Service",
+      "sub": "Calling is fastest: 909-765-0236. Or send the form and our team will call you back."
+    },
+    "form_title": "Request Emergency Service",
+    "cta_short": "Request Service",
+    "service_default": "Emergency / 24-7 Service",
+    "no_finance": true,
+    "_source": "Matthew's team call, 2026-11-30: emergency Google Ads campaigns (emergency plumber, burst pipe, gas leak, emergency leak detection) to start Dec 2026. Copy mirrors His Hands /emergency-plumbing/ (ClickUp 86bd7au8v) in Lincoln's LP template. Goal: better-qualified, urgent leads.",
+    "_confirm": "'Same-day service' and 'fast response' follow the /drain-cleaning-special precedent and Lisa R.'s review; confirm Lincoln can staff same-day emergency calls 24/7. '#1 rated in SoCal' and 'fastest response time' (asked for on the call) are left out until there is proof: Google Ads disapproves unverified superlatives. No prices or trip fee quoted: get them from the client if they want them shown.",
+    "services": {
+      "eyebrow": "",
+      "h2": "",
+      "sub": "",
+      "cards": []
+    }
+  },
+  "burst-pipe-repair": {
+    "slug": "burst-pipe-repair",
+    "title": "Burst Pipe Repair 24/7 in San Bernardino | Lincoln Plumbing",
+    "description": "Burst or broken pipe? Lincoln Plumbing & Rooter stops the water and repairs the pipe 24/7 in San Bernardino and the Inland Empire. Call 909-765-0236.",
+    "hero": {
+      "badges": [
+        "✓ Open 24/7",
+        "✓ Same-Day Service",
+        "✓ Upfront Pricing"
+      ],
+      "h1_lines": [
+        "Pipe Burst?",
+        "We'll Stop It Today."
+      ],
+      "lede": "Water spraying under the sink, dripping through the ceiling or pooling on the slab. Lincoln Plumbing & Rooter stops the flow, finds the break and fixes it, day or night, across San Bernardino and the Inland Empire.",
+      "stats": [
+        {
+          "value": "24/7",
+          "label": "Emergency Line"
+        },
+        {
+          "value": "Same Day",
+          "label": "Service"
+        },
+        {
+          "value": "5★",
+          "label": "Customer Rated"
+        }
+      ]
+    },
+    "ticker": [
+      "💧 Burst Pipe Repair",
+      "🚨 24/7 Emergency Service",
+      "🔍 Leak Detection",
+      "🔧 Licensed & Insured",
+      "💰 Upfront Pricing",
+      "⏱️ Same-Day Service"
+    ],
+    "signs": {
+      "eyebrow": "Sound Familiar?",
+      "h2": "Signs A Pipe Has Burst",
+      "sub": "Not every break sprays water. Some hide inside a wall or under the slab.",
+      "cards": [
+        {
+          "title": "Water Spraying Or Pooling",
+          "body": "Under a sink, behind the washer or out in the yard. Shut off the main and call."
+        },
+        {
+          "title": "Stains Or Drips Overhead",
+          "body": "A brown ring or a drip from the ceiling means water is running where you can't see it."
+        },
+        {
+          "title": "Water Running With Taps Off",
+          "body": "You hear water moving with everything off, or the meter keeps spinning."
+        },
+        {
+          "title": "Pressure Suddenly Drops",
+          "body": "Weak flow at every tap at once often means water is escaping before it gets there."
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Pipe Burst Right Now?",
+      "h2": "Do This First, Then Call Us",
+      "sub": "Shutting off the water is the one thing that limits the damage.",
+      "cards": [
+        {
+          "classes": "compare-card",
+          "title": "Stop The Water",
+          "items": [
+            "Find the main shutoff, where the line enters the house or in the box by the street",
+            "Turn it clockwise until it stops",
+            "Open a faucet on the lowest floor to drain the lines",
+            "Take photos of the damage for your insurance claim"
+          ]
+        },
+        {
+          "classes": "compare-card highlight",
+          "title": "Call Lincoln Plumbing & Rooter",
+          "items": [
+            "Open 24 hours a day, 7 days a week, holidays included",
+            "Same-day service across San Bernardino and the Inland Empire",
+            "Upfront pricing before any work starts",
+            "Licensed and insured, Contractor License #1111400"
+          ]
+        }
+      ]
+    },
+    "how": {
+      "eyebrow": "What Happens Next",
+      "h2": "How It Works",
+      "sub": "",
+      "cards": [
+        {
+          "num": "1",
+          "title": "Call Or Send The Form",
+          "body": "Tell us where the water is coming from. We get a licensed plumber headed your way, day or night."
+        },
+        {
+          "num": "2",
+          "title": "We Find The Break",
+          "body": "We locate the break, even inside a wall or under the slab, and show you what failed."
+        },
+        {
+          "num": "3",
+          "title": "We Repair And Test",
+          "body": "You get the price first. We replace the damaged section, turn the water back on and check for leaks."
+        }
+      ]
+    },
+    "why": {
+      "eyebrow": "Why Lincoln",
+      "h2": "Why Inland Empire Homeowners Call Lincoln",
+      "sub": "",
+      "cards": [
+        {
+          "icon": "⚡",
+          "title": "Same-Day Response",
+          "body": "A burst pipe can't wait for a weekday appointment. We answer nights, weekends and holidays."
+        },
+        {
+          "icon": "💵",
+          "title": "Upfront Pricing",
+          "body": "You hear the price before we start. No surprise charges on the invoice."
+        },
+        {
+          "icon": "📋",
+          "title": "Licensed & Insured",
+          "body": "California Contractor License #1111400, fully insured on every job."
+        }
+      ]
+    },
+    "testimonial": {
+      "quote": "\"Lincoln Plumbing quickly responded and made this process easy and affordable. Ivan and Noel are very professional and experienced found the problem right away…\"",
+      "who": "Ericka M."
+    },
+    "area": {
+      "eyebrow": "Where We Work",
+      "h2": "Burst Pipe Repair In The Inland Empire",
+      "sub": "Lincoln Plumbing & Rooter repairs burst and broken pipes for homes and businesses from our shop on Waterman Ave in San Bernardino.",
+      "chips": [
+        "San Bernardino",
+        "Riverside",
+        "Rancho Cucamonga",
+        "Fontana",
+        "Redlands",
+        "Highland"
+      ]
+    },
+    "quote_cta": {
+      "eyebrow": "Need Help Now?",
+      "h2": "Request Emergency Service",
+      "sub": "Calling is fastest: 909-765-0236. Or send the form and our team will call you back."
+    },
+    "form_title": "Request Emergency Service",
+    "cta_short": "Request Service",
+    "service_default": "Emergency / 24-7 Service",
+    "no_finance": true,
+    "_source": "Matthew's team call, 2026-11-30: emergency Google Ads campaigns (emergency plumber, burst pipe, gas leak, emergency leak detection) to start Dec 2026. Copy mirrors His Hands /emergency-plumbing/ (ClickUp 86bd7au8v) in Lincoln's LP template. Goal: better-qualified, urgent leads.",
+    "_confirm": "'Same-day service' and 'fast response' follow the /drain-cleaning-special precedent and Lisa R.'s review; confirm Lincoln can staff same-day emergency calls 24/7. '#1 rated in SoCal' and 'fastest response time' (asked for on the call) are left out until there is proof: Google Ads disapproves unverified superlatives. No prices or trip fee quoted: get them from the client if they want them shown.",
+    "services": {
+      "eyebrow": "",
+      "h2": "",
+      "sub": "",
+      "cards": []
+    }
+  },
+  "gas-leak-repair": {
+    "slug": "gas-leak-repair",
+    "title": "Gas Leak Repair & Gas Line Plumber 24/7 | Lincoln Plumbing",
+    "description": "Smell gas? Lincoln Plumbing & Rooter finds and repairs gas line leaks 24/7 in San Bernardino and the Inland Empire. Licensed and insured. Call 909-765-0236.",
+    "hero": {
+      "badges": [
+        "✓ Open 24/7",
+        "✓ Licensed & Insured",
+        "✓ Upfront Pricing"
+      ],
+      "h1_lines": [
+        "Gas Leak?",
+        "We'll Fix It Today."
+      ],
+      "lede": "If the smell is strong, leave the house first and call your gas company or 911 from outside. Once everyone is safe, Lincoln Plumbing & Rooter finds the leak and repairs the gas line, 24/7, across San Bernardino and the Inland Empire.",
+      "stats": [
+        {
+          "value": "24/7",
+          "label": "Emergency Line"
+        },
+        {
+          "value": "Same Day",
+          "label": "Gas Line Repair"
+        },
+        {
+          "value": "5★",
+          "label": "Customer Rated"
+        }
+      ]
+    },
+    "ticker": [
+      "🔥 Gas Leak Repair",
+      "🔍 Gas Leak Detection",
+      "🚨 Open 24/7",
+      "🔧 Gas Line Repair & Replacement",
+      "💰 Upfront Pricing"
+    ],
+    "signs": {
+      "eyebrow": "Warning Signs",
+      "h2": "Signs Of A Gas Leak",
+      "sub": "Natural gas has a smell added so you notice it. Trust your nose.",
+      "cards": [
+        {
+          "title": "Rotten-Egg Smell",
+          "body": "A sulfur smell near the stove, water heater, dryer or meter is the most common sign."
+        },
+        {
+          "title": "Hissing Or Whistling",
+          "body": "A hiss near a gas line or appliance can mean gas is escaping under pressure."
+        },
+        {
+          "title": "Dead Plants Over The Line",
+          "body": "A strip of dying grass or plants along an underground gas line can point to a leak."
+        },
+        {
+          "title": "Headaches Or Dizziness",
+          "body": "If people feel sick inside and better outside, get everyone out and call 911."
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Smell Gas Right Now?",
+      "h2": "Safety First, Then Call Us",
+      "sub": "Don't go looking for the leak yourself.",
+      "cards": [
+        {
+          "classes": "compare-card",
+          "title": "Do This Now",
+          "items": [
+            "Get everyone out of the house, pets too",
+            "Don't flip switches, light anything or start a car near the smell",
+            "From outside, call your gas company or 911",
+            "Leave the door open on your way out if you can do it safely"
+          ]
+        },
+        {
+          "classes": "compare-card highlight",
+          "title": "Then Call Lincoln Plumbing & Rooter",
+          "items": [
+            "Open 24 hours a day, 7 days a week, for gas line repair",
+            "We pinpoint the leak with electronic gas detectors",
+            "We repair or replace the damaged line and check it before we leave",
+            "Licensed and insured, Contractor License #1111400"
+          ]
+        }
+      ]
+    },
+    "how": {
+      "eyebrow": "What Happens Next",
+      "h2": "How It Works",
+      "sub": "",
+      "cards": [
+        {
+          "num": "1",
+          "title": "Get Safe, Then Call",
+          "body": "Once everyone is out and the gas company or 911 has been called, call us or send the form."
+        },
+        {
+          "num": "2",
+          "title": "We Find The Leak",
+          "body": "Electronic gas detectors pinpoint the leak, so we don't open walls or dig up yard we don't need to."
+        },
+        {
+          "num": "3",
+          "title": "Price First, Then The Fix",
+          "body": "You get the price before we start. We repair or replace the line and check for leaks before we leave."
+        }
+      ]
+    },
+    "why": {
+      "eyebrow": "Why Lincoln",
+      "h2": "Why Inland Empire Homeowners Call Lincoln",
+      "sub": "",
+      "cards": [
+        {
+          "icon": "🔍",
+          "title": "Pinpoint Detection",
+          "body": "Electronic gas detection finds the leak without guesswork or extra digging."
+        },
+        {
+          "icon": "💵",
+          "title": "Upfront Pricing",
+          "body": "You hear the price before we start. No surprise charges on the invoice."
+        },
+        {
+          "icon": "📋",
+          "title": "Licensed & Insured",
+          "body": "California Contractor License #1111400, fully insured on every job."
+        }
+      ]
+    },
+    "testimonial": {
+      "quote": "\"They always show up on time and ensure that any issue we may have is resolved. We know that we can depend on them any time and highly recommend their services.\"",
+      "who": "Angie R."
+    },
+    "area": {
+      "eyebrow": "Where We Work",
+      "h2": "Gas Leak Repair In The Inland Empire",
+      "sub": "Lincoln Plumbing & Rooter repairs gas line leaks for homes and businesses from our shop on Waterman Ave in San Bernardino.",
+      "chips": [
+        "San Bernardino",
+        "Riverside",
+        "Rancho Cucamonga",
+        "Fontana",
+        "Redlands",
+        "Highland"
+      ]
+    },
+    "quote_cta": {
+      "eyebrow": "Need Help Now?",
+      "h2": "Request Gas Leak Repair",
+      "sub": "If you smell gas now, get outside and call your gas company or 911 first. Then call us at 909-765-0236, or send the form and our team will call you back."
+    },
+    "form_title": "Request Gas Leak Repair",
+    "cta_short": "Request Service",
+    "service_default": "Emergency / 24-7 Service",
+    "no_finance": true,
+    "_source": "Matthew's team call, 2026-11-30: emergency Google Ads campaigns (emergency plumber, burst pipe, gas leak, emergency leak detection) to start Dec 2026. Copy mirrors His Hands /emergency-plumbing/ (ClickUp 86bd7au8v) in Lincoln's LP template. Goal: better-qualified, urgent leads.",
+    "_confirm": "'Same-day service' and 'fast response' follow the /drain-cleaning-special precedent and Lisa R.'s review; confirm Lincoln can staff same-day emergency calls 24/7. '#1 rated in SoCal' and 'fastest response time' (asked for on the call) are left out until there is proof: Google Ads disapproves unverified superlatives. No prices or trip fee quoted: get them from the client if they want them shown.",
+    "services": {
+      "eyebrow": "",
+      "h2": "",
+      "sub": "",
+      "cards": []
+    }
+  },
+  "emergency-leak-detection": {
+    "slug": "emergency-leak-detection",
+    "title": "Emergency Leak Detection 24/7 in San Bernardino | Lincoln",
+    "description": "Hidden water leak or slab leak? Lincoln Plumbing & Rooter pinpoints it 24/7 in San Bernardino and the Inland Empire. Upfront pricing. Call 909-765-0236.",
+    "hero": {
+      "badges": [
+        "✓ Open 24/7",
+        "✓ Same-Day Service",
+        "✓ Upfront Pricing"
+      ],
+      "h1_lines": [
+        "Hidden Leak?",
+        "We'll Find It Today."
+      ],
+      "lede": "Water bill jumped, a warm spot on the floor, or water running with every tap off. Lincoln Plumbing & Rooter pinpoints the leak with detection equipment, so we open one spot, not your whole floor. Day or night, across San Bernardino and the Inland Empire.",
+      "stats": [
+        {
+          "value": "24/7",
+          "label": "Emergency Line"
+        },
+        {
+          "value": "Same Day",
+          "label": "Service"
+        },
+        {
+          "value": "5★",
+          "label": "Customer Rated"
+        }
+      ]
+    },
+    "ticker": [
+      "🔍 Emergency Leak Detection",
+      "🏠 Slab Leaks",
+      "💧 Water Line Leaks",
+      "🚨 Open 24/7",
+      "💰 Upfront Pricing",
+      "⏱️ Same-Day Service"
+    ],
+    "signs": {
+      "eyebrow": "Warning Signs",
+      "h2": "Signs Of A Hidden Leak",
+      "sub": "Most leaks stay out of sight until the damage shows. These are the early clues.",
+      "cards": [
+        {
+          "title": "Water Bill Jumped",
+          "body": "A bill much higher than last month with no change in how you use water."
+        },
+        {
+          "title": "Warm Or Wet Spot On The Floor",
+          "body": "A warm patch, damp carpet or lifting tile can mean a hot water line leaking under the slab."
+        },
+        {
+          "title": "Meter Moves With Taps Off",
+          "body": "If the dial keeps turning with everything off, water is escaping somewhere."
+        },
+        {
+          "title": "Musty Smell Or Stains",
+          "body": "Mold, bubbling paint or stains on walls and ceilings point to a leak behind them."
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Think You Have A Leak?",
+      "h2": "Check This, Then Call Us",
+      "sub": "A two-minute meter check tells you a lot.",
+      "cards": [
+        {
+          "classes": "compare-card",
+          "title": "Quick Meter Check",
+          "items": [
+            "Turn off every faucet, appliance and sprinkler",
+            "Look at the water meter, usually in the box by the street",
+            "If the dial or leak indicator is still moving, water is escaping",
+            "Water showing up inside? Shut off the main valve until we arrive"
+          ]
+        },
+        {
+          "classes": "compare-card highlight",
+          "title": "Call Lincoln Plumbing & Rooter",
+          "items": [
+            "Open 24 hours a day, 7 days a week, holidays included",
+            "Same-day service across San Bernardino and the Inland Empire",
+            "Upfront pricing before any work starts",
+            "Licensed and insured, Contractor License #1111400"
+          ]
+        }
+      ]
+    },
+    "how": {
+      "eyebrow": "What Happens Next",
+      "h2": "How It Works",
+      "sub": "",
+      "cards": [
+        {
+          "num": "1",
+          "title": "Call Or Send The Form",
+          "body": "Tell us what you're seeing. We get a licensed plumber headed your way, day or night."
+        },
+        {
+          "num": "2",
+          "title": "We Pinpoint It",
+          "body": "Leak detection equipment finds the source inside walls, under the slab or in the yard."
+        },
+        {
+          "num": "3",
+          "title": "Price First, Then The Fix",
+          "body": "You get the price before we start. We repair the leak, test the line and show you the work."
+        }
+      ]
+    },
+    "why": {
+      "eyebrow": "Why Lincoln",
+      "h2": "Why Inland Empire Homeowners Call Lincoln",
+      "sub": "",
+      "cards": [
+        {
+          "icon": "🛠️",
+          "title": "No Guesswork",
+          "body": "We find the exact spot first, so we open one small area instead of tearing up floors."
+        },
+        {
+          "icon": "💵",
+          "title": "Upfront Pricing",
+          "body": "You hear the price before we start. No surprise charges on the invoice."
+        },
+        {
+          "icon": "📋",
+          "title": "Licensed & Insured",
+          "body": "California Contractor License #1111400, fully insured on every job."
+        }
+      ]
+    },
+    "testimonial": {
+      "quote": "\"called Lincoln plumber today and they gave me a same day afternoon appointment with Dominic. Dominic was on time and very professional.\"",
+      "who": "Lisa R."
+    },
+    "area": {
+      "eyebrow": "Where We Work",
+      "h2": "Emergency Leak Detection In The Inland Empire",
+      "sub": "Lincoln Plumbing & Rooter finds hidden and slab leaks for homes and businesses from our shop on Waterman Ave in San Bernardino.",
+      "chips": [
+        "San Bernardino",
+        "Riverside",
+        "Rancho Cucamonga",
+        "Fontana",
+        "Redlands",
+        "Highland"
+      ]
+    },
+    "quote_cta": {
+      "eyebrow": "Need Help Now?",
+      "h2": "Request Emergency Service",
+      "sub": "Calling is fastest: 909-765-0236. Or send the form and our team will call you back."
+    },
+    "form_title": "Request Emergency Service",
+    "cta_short": "Request Service",
+    "service_default": "Emergency / 24-7 Service",
+    "no_finance": true,
+    "_source": "Matthew's team call, 2026-11-30: emergency Google Ads campaigns (emergency plumber, burst pipe, gas leak, emergency leak detection) to start Dec 2026. Copy mirrors His Hands /emergency-plumbing/ (ClickUp 86bd7au8v) in Lincoln's LP template. Goal: better-qualified, urgent leads.",
+    "_confirm": "'Same-day service' and 'fast response' follow the /drain-cleaning-special precedent and Lisa R.'s review; confirm Lincoln can staff same-day emergency calls 24/7. '#1 rated in SoCal' and 'fastest response time' (asked for on the call) are left out until there is proof: Google Ads disapproves unverified superlatives. No prices or trip fee quoted: get them from the client if they want them shown.",
+    "services": {
+      "eyebrow": "",
+      "h2": "",
+      "sub": "",
+      "cards": []
+    }
   }
 }
