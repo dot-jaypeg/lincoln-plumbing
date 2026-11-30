@@ -38,7 +38,10 @@ def gtm_id(slug=None):
 # Google tags: no GA4_ID, no LP_ADS_CALL_CONFIGS. They do carry the Call from
 # Ads event snippet (added 2026-11-11 on request), but without its own gtag.js
 # loader or AW config: call_click(page, gtm_tag=True).
-LP_GTM_TAG_PAGES = {'toilet-overflow', 'ga-plumbing-services'}
+LP_GTM_TAG_PAGES = {'toilet-overflow', 'ga-plumbing-services',
+                    # Emergency campaign LPs: same tag, sent again 2026-11-30.
+                    'emergency-plumbing', 'pipe-burst', 'water-damage', 'gas-leak-repair',
+                    'emergency-leak-detection'}
 
 
 def gtm_snippet(slug=None):
