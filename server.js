@@ -54,6 +54,13 @@ app.use((req, res, next) => {
     return res.redirect(301, `/thank-you${suffix}`);
   }
 
+  // Emergency LPs renamed to the slugs the Ads team asked for (2026-11-30).
+  const MOVED = { '/emergency-plumber': '/emergency-plumbing', '/burst-pipe-repair': '/pipe-burst' };
+  const moved = MOVED[pathname.replace(/\/$/, '')];
+  if (moved) {
+    return res.redirect(301, moved + suffix);
+  }
+
   // The ten posts that were rewritten for this site used to live at
   // /blog/<slug>; they are now served at the legacy root-level slug.
   const post = pathname.match(/^\/blog\/(.+)$/);

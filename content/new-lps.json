@@ -861,8 +861,8 @@
       "promo": "$39 Drain Cleaning"
     }
   },
-  "emergency-plumber": {
-    "slug": "emergency-plumber",
+  "emergency-plumbing": {
+    "slug": "emergency-plumbing",
     "title": "24/7 Emergency Plumber in San Bernardino | Lincoln Plumbing",
     "description": "Emergency plumber in San Bernardino and the Inland Empire, open 24/7 with same-day service. Licensed and insured, upfront pricing. Call 909-765-0236.",
     "hero": {
@@ -1028,8 +1028,8 @@
       "cards": []
     }
   },
-  "burst-pipe-repair": {
-    "slug": "burst-pipe-repair",
+  "pipe-burst": {
+    "slug": "pipe-burst",
     "title": "Burst Pipe Repair 24/7 in San Bernardino | Lincoln Plumbing",
     "description": "Burst or broken pipe? Lincoln Plumbing & Rooter stops the water and repairs the pipe 24/7 in San Bernardino and the Inland Empire. Call 909-765-0236.",
     "hero": {
@@ -1521,6 +1521,173 @@
     "no_finance": true,
     "_source": "Matthew's team call, 2026-11-30: emergency Google Ads campaigns (emergency plumber, burst pipe, gas leak, emergency leak detection) to start Dec 2026. Copy mirrors His Hands /emergency-plumbing/ (ClickUp 86bd7au8v) in Lincoln's LP template. Goal: better-qualified, urgent leads.",
     "_confirm": "'Same-day service' and 'fast response' follow the /drain-cleaning-special precedent and Lisa R.'s review; confirm Lincoln can staff same-day emergency calls 24/7. '#1 rated in SoCal' and 'fastest response time' (asked for on the call) are left out until there is proof: Google Ads disapproves unverified superlatives. No prices or trip fee quoted: get them from the client if they want them shown.",
+    "services": {
+      "eyebrow": "",
+      "h2": "",
+      "sub": "",
+      "cards": []
+    }
+  },
+  "water-damage": {
+    "slug": "water-damage",
+    "title": "Water Damage From A Leak? 24/7 Plumber | Lincoln Plumbing",
+    "description": "Water damage from a leak? Lincoln Plumbing & Rooter finds and stops the source 24/7 in San Bernardino and the Inland Empire. Same-day service. Call 909-765-0236.",
+    "hero": {
+      "badges": [
+        "✓ Open 24/7",
+        "✓ Same-Day Service",
+        "✓ Upfront Pricing"
+      ],
+      "h1_lines": [
+        "Water Damage?",
+        "Stop The Leak Today."
+      ],
+      "lede": "Wet ceiling, soaked carpet or water seeping through a wall. Before anything can dry out, the leak behind it has to stop. Lincoln Plumbing & Rooter finds the source and fixes it, day or night, across San Bernardino and the Inland Empire.",
+      "stats": [
+        {
+          "value": "24/7",
+          "label": "Emergency Line"
+        },
+        {
+          "value": "Same Day",
+          "label": "Service"
+        },
+        {
+          "value": "5★",
+          "label": "Customer Rated"
+        }
+      ]
+    },
+    "ticker": [
+      "💧 Water Damage Leaks",
+      "🚨 24/7 Emergency Service",
+      "🔍 Leak Detection",
+      "🏠 Slab Leaks",
+      "💰 Upfront Pricing",
+      "⏱️ Same-Day Service"
+    ],
+    "signs": {
+      "eyebrow": "Where It Starts",
+      "h2": "What Causes Water Damage",
+      "sub": "Drying out the room won't help if the water keeps coming. These are the usual sources.",
+      "cards": [
+        {
+          "title": "A Burst Or Cracked Pipe",
+          "body": "A broken line inside a wall or ceiling can soak drywall and insulation before you see a drop."
+        },
+        {
+          "title": "A Slab Leak",
+          "body": "A leaking line under the foundation shows up as warm, wet or lifting floors."
+        },
+        {
+          "title": "Water Heater Failure",
+          "body": "An old tank that rusts through can empty 40 gallons or more onto the floor."
+        },
+        {
+          "title": "Supply Lines And Toilets",
+          "body": "A split hose behind the toilet, sink or washer runs nonstop until someone shuts it off."
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Water Coming In Now?",
+      "h2": "Do This First, Then Call Us",
+      "sub": "Stopping the water is what limits the damage and the repair bill.",
+      "cards": [
+        {
+          "classes": "compare-card",
+          "title": "Stop The Water",
+          "items": [
+            "Shut off the main valve, where the line enters the house or in the box by the street",
+            "Turn off power to wet rooms at the breaker if you can reach it safely",
+            "Move furniture, rugs and valuables out of the water",
+            "Take photos of the damage for your insurance claim"
+          ]
+        },
+        {
+          "classes": "compare-card highlight",
+          "title": "Call Lincoln Plumbing & Rooter",
+          "items": [
+            "Open 24 hours a day, 7 days a week, holidays included",
+            "Same-day service across San Bernardino and the Inland Empire",
+            "Upfront pricing before any work starts",
+            "Licensed and insured, Contractor License #1111400"
+          ]
+        }
+      ]
+    },
+    "how": {
+      "eyebrow": "What Happens Next",
+      "h2": "How It Works",
+      "sub": "",
+      "cards": [
+        {
+          "num": "1",
+          "title": "Call Or Send The Form",
+          "body": "Tell us where the water is showing up. We get a licensed plumber headed your way, day or night."
+        },
+        {
+          "num": "2",
+          "title": "We Find The Source",
+          "body": "We trace the water back to the pipe, fixture or water heater that's leaking, even inside a wall or under the slab."
+        },
+        {
+          "num": "3",
+          "title": "Price First, Then The Fix",
+          "body": "You get the price before we start. We stop the leak and show you what failed, so drying and repairs can begin."
+        }
+      ]
+    },
+    "why": {
+      "eyebrow": "Why Lincoln",
+      "h2": "Why Inland Empire Homeowners Call Lincoln",
+      "sub": "",
+      "cards": [
+        {
+          "icon": "⚡",
+          "title": "Same-Day Response",
+          "body": "Every hour water runs means more to tear out. We answer nights, weekends and holidays."
+        },
+        {
+          "icon": "💵",
+          "title": "Upfront Pricing",
+          "body": "You hear the price before we start. No surprise charges on the invoice."
+        },
+        {
+          "icon": "📋",
+          "title": "Licensed & Insured",
+          "body": "California Contractor License #1111400, fully insured on every job."
+        }
+      ]
+    },
+    "testimonial": {
+      "quote": "\"First off I’ll start by saying I hate when I have to call plumbers out because they usually cost an arm and a leg. … Their response time and prices were unbeatable.\"",
+      "who": "Michael V."
+    },
+    "area": {
+      "eyebrow": "Where We Work",
+      "h2": "Water Leak Repair Across The Inland Empire",
+      "sub": "Lincoln Plumbing & Rooter stops the leaks behind water damage for homes and businesses from our shop on Waterman Ave in San Bernardino.",
+      "chips": [
+        "San Bernardino",
+        "Riverside",
+        "Rancho Cucamonga",
+        "Fontana",
+        "Redlands",
+        "Highland"
+      ]
+    },
+    "quote_cta": {
+      "eyebrow": "Need Help Now?",
+      "h2": "Request Emergency Service",
+      "sub": "Calling is fastest: 909-765-0236. Or send the form and our team will call you back."
+    },
+    "form_title": "Request Emergency Service",
+    "cta_short": "Request Service",
+    "service_default": "Emergency / 24-7 Service",
+    "no_finance": true,
+    "_source": "Matthew's team call, 2026-11-30: emergency Google Ads campaigns (emergency plumber, burst pipe, gas leak, emergency leak detection) to start Dec 2026. Copy mirrors His Hands /emergency-plumbing/ (ClickUp 86bd7au8v) in Lincoln's LP template. Goal: better-qualified, urgent leads.",
+    "_confirm": "'Same-day service' and 'fast response' follow the /drain-cleaning-special precedent and Lisa R.'s review; confirm Lincoln can staff same-day emergency calls 24/7. '#1 rated in SoCal' and 'fastest response time' (asked for on the call) are left out until there is proof: Google Ads disapproves unverified superlatives. No prices or trip fee quoted: get them from the client if they want them shown. Lincoln is a plumber, not a restoration company: this page sells finding and stopping the leak behind water damage, not drying, mold or drywall work. Confirm with the client before promising more.",
     "services": {
       "eyebrow": "",
       "h2": "",

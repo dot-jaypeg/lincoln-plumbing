@@ -20,7 +20,8 @@ LP_GTM_PAGES = {
     'ga-garbage-disposal-services', 'hydrojetting', 'ga-leak-detection', 'toilet-overflow',
     'drain-cleaning-special', 'lp-job-ad',
     # Emergency Google Ads campaign LPs (EMERGENCY_SLUGS in build-legacy-lps.py), Dec 2026.
-    'emergency-plumber', 'burst-pipe-repair', 'gas-leak-repair', 'emergency-leak-detection',
+    'emergency-plumbing', 'pipe-burst', 'water-damage', 'gas-leak-repair',
+    'emergency-leak-detection',
     # Email-campaign offer pages (EMAIL_SLUGS in build-legacy-lps.py). Not in
     # LP_SLUGS, since they show the email line, but tracked like any other LP.
     'holiday-plumbing-prep', 'water-heater-checkup', 'plumbing-checkup', 'refer-a-neighbor',

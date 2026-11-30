@@ -46,6 +46,11 @@ LP_OWN_LINE = {
     # config of its own (it ran (909) 280-7894 until then).
     'toilet-overflow': ('(909) 765-0236', 'tel:+19097650236'),
 }
+# The emergency LPs show the same line in the (909) 765-0236 format Google asked
+# for (2026-11-30), with an E.164 tel: link.
+LP_OWN_LINE.update({s: ('(909) 765-0236', 'tel:+19097650236') for s in (
+    'emergency-plumbing', 'pipe-burst', 'water-damage', 'gas-leak-repair',
+    'emergency-leak-detection')})
 
 _page = None                        # slug currently being rendered
 
@@ -101,8 +106,9 @@ META = {
     'toilet-overflow':             ('Toilet Overflow', 'work-bathroom-vanity.jpg'),  # content/new-lps.json
     'drain-cleaning-special':      ('$39 Drain Cleaning', 'work-kitchen-drain.jpg'),  # content/new-lps.json
     # Emergency Google Ads campaigns, Dec 2026 (content/new-lps.json, EMERGENCY_SLUGS).
-    'emergency-plumber':           ('Emergency Plumber', 'hero-van.jpg'),
-    'burst-pipe-repair':           ('Burst Pipe Repair', 'work-kitchen-repair.jpg'),
+    'emergency-plumbing':          ('Emergency Plumbing', 'hero-van.jpg'),
+    'pipe-burst':                  ('Pipe Burst Repair', 'work-kitchen-repair.jpg'),
+    'water-damage':                ('Water Damage', 'work-bathroom-vanity.jpg'),
     'gas-leak-repair':             ('Gas Leak Repair', 'van-warehouse.jpg'),
     'emergency-leak-detection':    ('Emergency Leak Detection', 'work-attic-access.jpg'),
     # Email-campaign offer pages (content/new-lps.json). Not paid LPs: see EMAIL_SLUGS.
@@ -123,7 +129,7 @@ EMAIL_PHONE = '909-766-9716'
 EMAIL_TEL = 'tel:+19097669716'
 # The emergency campaign LPs (Dec 2026). They cross-link each other first, then
 # the closest service LPs, and run on the shared LP_PHONE call-tracking line.
-EMERGENCY_SLUGS = ['emergency-plumber', 'burst-pipe-repair', 'gas-leak-repair',
+EMERGENCY_SLUGS = ['emergency-plumbing', 'pipe-burst', 'water-damage', 'gas-leak-repair',
                    'emergency-leak-detection']
 EMERGENCY_LINKS = EMERGENCY_SLUGS + ['ga-water-heater', 'drain-cleaning', 'ga-plumbing-services']
 # the eight service LPs, in the order they cross-link each other

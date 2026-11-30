@@ -64,11 +64,13 @@ icon cards, real job photos, reviews and a call-me-back form (modelled on Octo's
 in generated art; with no `coupon.image` the coupon is drawn in HTML. First one:
 `/drain-cleaning-special` ($39 drain cleaning).
 
-**Emergency LPs** (`/emergency-plumber`, `/burst-pipe-repair`, `/gas-leak-repair`,
-`/emergency-leak-detection`, Dec 2026) use the service-LP template with a few optional
+**Emergency LPs** (`/emergency-plumbing`, `/pipe-burst`, `/water-damage`,
+`/gas-leak-repair`, `/emergency-leak-detection`, Dec 2026; the first two slugs,
+`/emergency-plumber` and `/burst-pipe-repair`, 301 to them in server.js) use the service-LP template with a few optional
 keys in `content/new-lps.json`: `form_title` and `cta_short` change the form and button
 wording, `service_default` preselects the form's service, and `no_finance` drops the
-GoodLeap band. They're in `EMERGENCY_SLUGS`, so they cross-link each other. Their Google
+GoodLeap band. They're in `EMERGENCY_SLUGS`, so they cross-link each other, and in
+`LP_OWN_LINE`, so they show the LP line as (909) 765-0236 with a `tel:+1` link. Their Google
 Ads keywords, ads and settings are in `content/ads/` (`emergency-campaigns.md`).
 
 **Email offer pages** (`/holiday-plumbing-prep`, `/water-heater-checkup`,
