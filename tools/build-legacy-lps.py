@@ -100,6 +100,11 @@ META = {
     'ga-leak-detection':           ('Leak Detection', 'work-attic-access.jpg'),
     'toilet-overflow':             ('Toilet Overflow', 'work-bathroom-vanity.jpg'),  # content/new-lps.json
     'drain-cleaning-special':      ('$39 Drain Cleaning', 'work-kitchen-drain.jpg'),  # content/new-lps.json
+    # Emergency Google Ads campaigns, Dec 2026 (content/new-lps.json, EMERGENCY_SLUGS).
+    'emergency-plumber':           ('Emergency Plumber', 'hero-van.jpg'),
+    'burst-pipe-repair':           ('Burst Pipe Repair', 'work-kitchen-repair.jpg'),
+    'gas-leak-repair':             ('Gas Leak Repair', 'van-warehouse.jpg'),
+    'emergency-leak-detection':    ('Emergency Leak Detection', 'work-attic-access.jpg'),
     # Email-campaign offer pages (content/new-lps.json). Not paid LPs: see EMAIL_SLUGS.
     'holiday-plumbing-prep':       ('Holiday Plumbing Prep', 'lp-holiday-prep.jpg'),
     'water-heater-checkup':        ('Water Heater Checkup', 'lp-water-heater-checkup.jpg'),
@@ -116,6 +121,11 @@ EMAIL_SLUGS = {'holiday-plumbing-prep', 'water-heater-checkup', 'plumbing-checku
 # PHONE_DISPLAY in tools/build-emails.py). Given 2026-11-03.
 EMAIL_PHONE = '909-766-9716'
 EMAIL_TEL = 'tel:+19097669716'
+# The emergency campaign LPs (Dec 2026). They cross-link each other first, then
+# the closest service LPs, and run on the shared LP_PHONE call-tracking line.
+EMERGENCY_SLUGS = ['emergency-plumber', 'burst-pipe-repair', 'gas-leak-repair',
+                   'emergency-leak-detection']
+EMERGENCY_LINKS = EMERGENCY_SLUGS + ['ga-water-heater', 'drain-cleaning', 'ga-plumbing-services']
 # the eight service LPs, in the order they cross-link each other
 SERVICE_SLUGS = ['ga-plumbing-services', 'drain-cleaning', 'hydrojetting', 'sewer-lines',
                  'ga-water-heater', 'ga-tankless-water-heaters', 'ga-leak-detection',
@@ -144,6 +154,12 @@ def fix(s):
 
 SERVICES = ['Water Heater', 'Drain Cleaning / Hydrojetting', 'Sewer Line / Slab Leak',
             'Leak Detection', 'General Plumbing Repair', 'Emergency / 24-7 Service', 'Other']
+
+
+def opt(key, default):
+    """A per-page override from content/new-lps.json, e.g. the emergency LPs'
+    form_title / cta_short / service_default. Every other page gets `default`."""
+    return (PAGES.get(_page) or {}).get(key) or default
 
 
 def thank_you(slug=None):
@@ -176,7 +192,8 @@ def form(slot, title, compact=False, source=None):
         return (f'<input type="{typ}" id="{p}-{name}" name="{name}" autocomplete="{auto}"'
                 f' aria-describedby="{p}-{name}-err"{r}{extra}>')
 
-    opts = ''.join(f'<option>{e(o)}</option>' for o in SERVICES)
+    pick = opt('service_default', '')
+    opts = ''.join(f'<option{" selected" if o == pick else ""}>{e(o)}</option>' for o in SERVICES)
     fields = ''.join([
         field('first_name', 'First name', inp('first_name', 'text', 'given-name')),
         field('last_name', 'Last name', inp('last_name', 'text', 'family-name')),
@@ -339,7 +356,7 @@ def lp_chrome_top(slug):
   <div class="container">
     <img src="/images/logo.png" alt="Lincoln Plumbing &amp; Rooter logo">
     <div class="lp-header-actions">
-      <a href="#quote" class="btn btn-secondary btn-sm">Get A Free Quote</a>
+      <a href="#quote" class="btn btn-secondary btn-sm">{e(opt('cta_short', 'Get A Free Quote'))}</a>
       <a href="{tel()}" class="btn-call">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{PHONE_SVG}</svg>
         <span>{phone()}</span>
@@ -351,7 +368,7 @@ def lp_chrome_top(slug):
 <div class="mobile-call-bar">
   <a href="{tel()}">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{PHONE_SVG}</svg>
-    24/7 Emergency — Call {phone()}
+    24/7 Emergency: Call {phone()}
   </a>
 </div>
 """
@@ -469,9 +486,9 @@ def hero(page, form_slot='hero'):
     if form_slot:
         formcard = f'''
       <div class="hero-form-card">
-        <h2>Get A Free Quote</h2>
-        <p>Tell us what's going on — our team follows up directly.</p>
-        {form(form_slot, 'Get A Free Quote', compact=True)}
+        <h2>{e(opt('form_title', 'Get A Free Quote'))}</h2>
+        <p>Tell us what's going on and our team follows up directly.</p>
+        {form(form_slot, opt('form_title', 'Get A Free Quote'), compact=True)}
       </div>'''
     return f'''
 <section class="hero hero-lp">
@@ -487,7 +504,7 @@ def hero(page, form_slot='hero'):
       {'<p class="lede">' + e(fix(h['lede'])) + '</p>' if h['lede'] else ''}
       <div class="hero-ctas">
         <a href="{tel()}" class="btn btn-primary">Call {phone()}</a>
-        <a href="#quote" class="btn btn-secondary">Get A Free Quote</a>
+        <a href="#quote" class="btn btn-secondary">{e(opt('cta_short', 'Get A Free Quote'))}</a>
       </div>
       {'<div class="hero-stats">' + stats + '</div>' if stats else ''}
     </div>{formcard}
@@ -650,7 +667,8 @@ def area(d):
 
 
 def cross_links(slug):
-    others = [s for s in SERVICE_SLUGS if s != slug]
+    pool = EMERGENCY_LINKS if slug in EMERGENCY_SLUGS else SERVICE_SLUGS
+    others = [s for s in pool if s != slug]
     cards = '\n'.join(f'''        <a class="lp-link" href="/{s}">{e(META[s][0])}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>''' for s in others)
@@ -677,10 +695,10 @@ def quote_section(d, slot='final'):
     <div class="section-head center">
       <span class="eyebrow">{e(fix(d.get('eyebrow') or 'Ready When You Are'))}</span>
       <h2>{e(fix(d.get('h2') or 'Get Your Free Quote Today'))}</h2>
-      <p>{e(fix(d.get('sub') or "Fill out the form below and our team will follow up directly — or give us a call anytime."))}</p>
+      <p>{e(fix(d.get('sub') or "Fill out the form below and our team will follow up directly, or give us a call anytime."))}</p>
     </div>
     <div class="form-shell">
-      {form(slot, 'Get A Free Quote')}
+      {form(slot, opt('form_title', 'Get A Free Quote'))}
     </div>
     <div class="quote-contact">
       <a href="{tel()}">Call {phone()}</a>
@@ -1274,7 +1292,7 @@ def build(slug):
                   signs(p['signs']), services_grid(p['services']),
                   compare(p['compare']), steps(p['how']), why(p['why']),
                   testimonial(p['testimonial']), area(p['area']),
-                  cross_links(slug), finance_band(),
+                  cross_links(slug), '' if p.get('no_finance') else finance_band(),
                   quote_section(p['quote_cta'])]
 
     parts += ['</main>\n', lp_chrome_bottom(slug)]
