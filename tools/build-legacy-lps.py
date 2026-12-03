@@ -52,6 +52,11 @@ LP_OWN_LINE.update({s: ('(909) 765-0236', 'tel:+19097650236') for s in (
     'emergency-plumbing', 'pipe-burst', 'water-damage', 'gas-leak-repair',
     'emergency-leak-detection')})
 
+# The old organic drain-cleaning page is kept as an ad landing page (Lincoln
+# Drains, 2026-12-03), so it shows the call-tracking line instead of the main
+# line. It keeps its organic layout and URL: it is not in LP_SLUGS.
+LP_OWN_LINE['drains-and-sewers/drain-cleaning'] = ('909-765-0236', 'tel:+19097650236')
+
 _page = None                        # slug currently being rendered
 
 
