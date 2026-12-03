@@ -10,7 +10,9 @@ Consumed by tools/build-legacy-lps.py and tools/build-legacy-all.py, and applied
 to the hand-written pages in public/ by tools/apply-tracking.py.
 """
 
-GTM_ID = 'GTM-NB7XCVVG'
+# One container site-wide since 2026-12-03 (GTM-NB7XCVVG before that on the
+# organic pages), loaded with the tag Google sent (gtm_snippet).
+GTM_ID = 'GTM-KF82PPKL'
 # The paid landing pages run on their own container instead of GTM_ID.
 # Same set as LP_SLUGS in build-legacy-lps.py — keep the two in step.
 LP_GTM_ID = 'GTM-KF82PPKL'
@@ -45,21 +47,15 @@ LP_GTM_TAG_PAGES = {'toilet-overflow', 'ga-plumbing-services',
 
 
 def gtm_snippet(slug=None):
-    if slug in LP_GTM_TAG_PAGES:
-        return f'''<!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id={LP_GTM_ID}"></script>
+    """Every page loads GTM_ID with the tag Google sent, verbatim, in place of
+    the standard GTM snippet (site-wide since 2026-12-03)."""
+    return f'''<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id={gtm_id(slug)}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}
   gtag('js', new Date());
 </script>
-<!-- End Google Tag Manager -->'''
-    return f'''<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
-new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-}})(window,document,'script','dataLayer','{gtm_id(slug)}');</script>
 <!-- End Google Tag Manager -->'''
 
 
