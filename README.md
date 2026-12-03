@@ -126,8 +126,7 @@ place, `tools/tracking.py`:
 
 | Tag | ID | Where |
 |---|---|---|
-| Google Tag Manager | `GTM-NB7XCVVG` | every page except the paid landing pages |
-| Google Tag Manager (LPs) | `GTM-KF82PPKL` | the paid landing pages (`LP_GTM_PAGES` in `tools/tracking.py`, same set as `LP_SLUGS`), plus `/thank-you`, where every lead form lands |
+| Google Tag Manager | `GTM-KF82PPKL` | every page, loaded with the tag Google sent (`gtm_snippet` in `tools/tracking.py`). Since 2026-12-03; the organic pages ran `GTM-NB7XCVVG` before that |
 | GA4 | `G-XL9X7ZMQ2J` | every page |
 | Google Ads | `AW-16721660937` | every page |
 | Meta Pixel | `1083376654248929` | every page, including `/thank-you` and `/lp-door-hangers` (those two by hand) |
