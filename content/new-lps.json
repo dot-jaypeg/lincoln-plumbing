@@ -1697,169 +1697,127 @@
   },
   "emergency-drain-cleaning": {
     "slug": "emergency-drain-cleaning",
-    "title": "Emergency Drain Cleaning 24/7 in San Bernardino | Lincoln",
-    "description": "Clogged drain or sewage backing up? Lincoln Plumbing & Rooter clears it 24/7 in San Bernardino and the Inland Empire. Same-day service, upfront pricing. Call 909-765-0236.",
+    "layout": "flyer",
+    "_source": "Variant of /drain-cleaning-special (flyer layout) with the $39 offer removed, requested 2026-12-03. Copy follows the enabled keywords of 'AM | LB | Drain Cleaning' (drain cleaning services, drain cleaning companies, drain clearing services near me, drain cleaners near me, clogged toilet, plumbing unclog, toilet unclogging service, plumber for drain cleaning).",
+    "_confirm": "'Under 45 minutes at your door' and '24/7/365' are the client's claims as given by Kyle on 2026-12-03, not verified: confirm dispatch times before ads run. hero.image is the AI-generated art from /drain-cleaning-special (van lettering is garbled). 'Since 2021' carried over from the special page. No '#1 rated' sticker (unverified superlative).",
+    "title": "Drain Cleaning Services San Bernardino | 24/7 | Lincoln Plumbing",
+    "description": "Drain cleaning services in San Bernardino and the Inland Empire. 24/7/365 emergency service, out to you same day, at your door in under 45 minutes. Call Lincoln Plumbing & Rooter.",
     "hero": {
-      "badges": [
-        "✓ Open 24/7",
-        "✓ Same-Day Service",
-        "✓ Upfront Pricing"
-      ],
-      "h1_lines": [
-        "Drain Backed Up?",
-        "We Clear It Today."
-      ],
-      "lede": "Toilets that won't flush, a tub filling with sewage or a kitchen sink that won't drain. Call Lincoln Plumbing & Rooter any hour and a licensed plumber comes out the same day, anywhere in San Bernardino and the Inland Empire.",
-      "stats": [
-        {
-          "value": "24/7",
-          "label": "Emergency Line"
-        },
-        {
-          "value": "Same Day",
-          "label": "Service"
-        },
-        {
-          "value": "5★",
-          "label": "Customer Rated"
-        }
-      ]
+      "image": "lp-drain-special-hero.jpg",
+      "image_position": "center 40%",
+      "alt": "Lincoln Plumbing & Rooter plumbers in front of a service van on a San Bernardino street, with the mountains behind",
+      "sticker": "",
+      "plate": "",
+      "plate_small": ""
     },
-    "ticker": [
-      "🚨 Emergency Drain Cleaning",
-      "🚽 Sewer Backups",
-      "🚿 Clogged Drains",
-      "💦 Hydro Jetting",
-      "📹 Camera Inspection",
-      "⏱️ Same-Day Service"
+    "h1": [
+      "Drain Cleaning Services",
+      "Out To You Same Day"
     ],
-    "signs": {
-      "eyebrow": "Call Us Now If",
-      "h2": "Signs Of A Drain Emergency",
-      "sub": "If any of these is happening, don't wait for it to get worse. Call 909-765-0236.",
-      "cards": [
-        {
-          "title": "Sewage Coming Up",
-          "body": "Toilets, tubs or floor drains backing up at once usually means the main sewer line is blocked."
-        },
-        {
-          "title": "Nothing Will Drain",
-          "body": "A sink, tub or shower that holds water and won't go down, even after plunging."
-        },
-        {
-          "title": "Gurgling And Sewer Smell",
-          "body": "Bubbling noises or a sewage odor from your drains often means a blockage building in the line."
-        },
-        {
-          "title": "Clogs Keep Coming Back",
-          "body": "A drain that clogs again right after you clear it points to a deeper blockage, not just a surface clog."
-        }
-      ]
-    },
-    "compare": {
-      "eyebrow": "Drain Backing Up?",
-      "h2": "Do This First, Then Call Us",
-      "sub": "A few steps now can limit the mess.",
-      "cards": [
-        {
-          "classes": "compare-card",
-          "title": "While You Wait",
-          "items": [
-            "Stop using water: no flushing, showers, dishwasher or laundry",
-            "Keep people and pets away from standing sewage water",
-            "Skip chemical drain cleaners, they can harm pipes and are unsafe for our techs",
-            "Move rugs and belongings away from the affected drain"
-          ]
-        },
-        {
-          "classes": "compare-card highlight",
-          "title": "Call Lincoln Plumbing & Rooter",
-          "items": [
-            "Open 24 hours a day, 7 days a week, holidays included",
-            "Same-day service across San Bernardino and the Inland Empire",
-            "Upfront pricing before any work starts",
-            "Licensed and insured, Contractor License #1111400"
-          ]
-        }
-      ]
-    },
-    "how": {
-      "eyebrow": "What Happens Next",
-      "h2": "How It Works",
-      "sub": "",
-      "cards": [
-        {
-          "num": "1",
-          "title": "Call Or Send The Form",
-          "body": "Tell us what's backing up and where. We get a licensed plumber headed your way, day or night."
-        },
-        {
-          "num": "2",
-          "title": "We Find The Blockage",
-          "body": "We track down the actual cause of the clog before recommending any work."
-        },
-        {
-          "num": "3",
-          "title": "Price First, Then We Clear It",
-          "body": "You get the price before we start. We clear the line, confirm it's flowing and show you the work."
-        }
+    "alert": "Drain backing up right now? Call any time. Emergency drain service is open 24/7/365, holidays included.",
+    "services": {
+      "h2": "Drain Cleaning Services",
+      "sub": "Drain cleaners near you, for clogs big and small, at homes and businesses.",
+      "items": [
+        "Drain cleaning",
+        "Drain clearing",
+        "Clogged toilet and toilet unclogging",
+        "Clogged kitchen sinks, tubs and showers",
+        "Main sewer line clogs",
+        "Hydro jetting",
+        "Camera line inspection",
+        "Floor drain and laundry drain backups",
+        "24/7/365 emergency drain service"
       ]
     },
     "why": {
-      "eyebrow": "Why Lincoln",
-      "h2": "Why Inland Empire Homeowners Call Lincoln",
-      "sub": "",
+      "h2": "Why Choose Lincoln For Drain Cleaning?",
       "cards": [
         {
-          "icon": "⚡",
-          "title": "Same-Day Response",
-          "body": "Backups don't keep business hours. We answer nights, weekends and holidays."
+          "icon": "clock",
+          "title": "24/7/365 Emergency",
+          "body": "Backups don't wait. We answer nights, weekends and holidays, every day of the year."
         },
         {
-          "icon": "💵",
-          "title": "Upfront Pricing",
-          "body": "You hear the price before we start. No surprise charges on the invoice."
+          "icon": "bolt",
+          "title": "At Your Door In Under 45 Minutes",
+          "body": "A licensed drain plumber headed your way fast, anywhere we serve in San Bernardino and the Inland Empire."
         },
         {
-          "icon": "📋",
+          "icon": "home",
+          "title": "Out To You Same Day",
+          "body": "Same-day appointments for clogged, slow and backed-up drains."
+        },
+        {
+          "icon": "shield",
           "title": "Licensed & Insured",
-          "body": "California Contractor License #1111400, fully insured on every job."
+          "body": "California Contractor License #1111400."
+        },
+        {
+          "icon": "card",
+          "title": "Upfront Pricing",
+          "body": "You approve the price before we start. No surprise fees."
+        },
+        {
+          "icon": "home",
+          "title": "Family Owned",
+          "body": "Family owned and operated, serving the Inland Empire since 2021."
         }
       ]
     },
-    "testimonial": {
-      "quote": "\"Clear a Clogged or Slow Drain - Lincoln Plumbing quickly responded and made this process easy and affordable. Ivan and Noel are very professional and experienced, found the problem right away.\"",
-      "who": "Ericka M."
-    },
-    "area": {
-      "eyebrow": "Where We Work",
-      "h2": "Emergency Drain Cleaning Across The Inland Empire",
-      "sub": "Lincoln Plumbing & Rooter clears drains for homes and businesses from our shop on Waterman Ave in San Bernardino.",
-      "chips": [
-        "San Bernardino",
-        "Riverside",
-        "Rancho Cucamonga",
-        "Fontana",
-        "Redlands",
-        "Highland"
+    "jobs": {
+      "h2": "Real Lincoln Jobs",
+      "tag": "Our work, not stock photos",
+      "items": [
+        {
+          "image": "work-commercial-drain.jpg",
+          "alt": "Lincoln technician clearing a commercial drain",
+          "caption": "Commercial drain clearing"
+        },
+        {
+          "image": "work-kitchen-drain.jpg",
+          "alt": "Lincoln technician working on a kitchen sink drain",
+          "caption": "Kitchen drain repair"
+        },
+        {
+          "image": "gallery-vanity-repair.jpg",
+          "alt": "Lincoln technician repairing a bathroom vanity drain",
+          "caption": "Bathroom vanity drain"
+        }
       ]
     },
-    "quote_cta": {
-      "eyebrow": "Need Help Now?",
-      "h2": "Request Emergency Service",
-      "sub": "Calling is fastest: 909-765-0236. Or send the form and our team will call you back."
+    "reviews": {
+      "h2": "What Customers Say",
+      "sub": "5-star reviews from real Lincoln customers",
+      "items": [
+        {
+          "quote": "Lincoln Plumbing quickly responded and made this process easy and affordable. Ivan and Noel are very professional and experienced found the problem right away, and even though I hope i don't need plumbing services again I definitely be calling them.",
+          "who": "Ericka M.",
+          "service": "Clear a clogged or slow drain"
+        },
+        {
+          "quote": "They are extremely professional and very accommodating to our company's needs. They always show up on time and ensure that any issue we may have is resolved. We know that we can depend on them any time and highly recommend their services.",
+          "who": "Angie R.",
+          "service": "Clear a clogged or slow drain"
+        },
+        {
+          "quote": "Really appreciated the customer service the technicians gave. Very easy to communicate and job was finished without any complaints. Thank you Ivan and Noel!!",
+          "who": "Jasmine S.",
+          "service": "Install or replace a bathtub"
+        }
+      ]
     },
-    "form_title": "Request Emergency Service",
-    "cta_short": "Request Service",
-    "service_default": "Drain Cleaning / Hydrojetting",
-    "no_finance": true,
-    "_source": "Variant of /emergency-plumbing for a drain cleaning emergency Google Ads campaign (requested 2026-12-03). Testimonial is Ericka M. from /drain-cleaning.",
-    "_confirm": "'Same-day service' and 'fast response' follow the /drain-cleaning-special precedent and Lisa R.'s review; confirm Lincoln can staff same-day emergency calls 24/7. '#1 rated in SoCal' and 'fastest response time' (asked for on the call) are left out until there is proof: Google Ads disapproves unverified superlatives. No prices or trip fee quoted: get them from the client if they want them shown.",
-    "services": {
-      "eyebrow": "",
-      "h2": "",
-      "sub": "",
-      "cards": []
-    }
+    "cta": {
+      "h2": "Can't Talk Right Now?",
+      "sub": "Leave your details and we'll call you back. For a drain emergency, calling is fastest.",
+      "alert": "Drain backing up right now? Call any time. Emergency drain service is open 24/7/365, holidays included.",
+      "form_h": "Call Me Back",
+      "form_sub": "Tell us what's going on and we'll call you right back."
+    },
+    "points": [
+      "24/7/365 Emergency Service",
+      "At Your Door In Under 45 Minutes",
+      "Out To You Same Day"
+    ]
   }
 }

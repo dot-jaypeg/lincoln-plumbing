@@ -986,6 +986,10 @@ FLYER_CSS = """<style>
     background: #fff; border-radius: 10px; padding: 10px 14px; color: var(--fl-red); font-weight: 700; font-size: 0.92rem; line-height: 1.35; }
   .fl-alert::before { content: ''; flex: none; width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--fl-red);
     box-shadow: 0 0 0 4px rgba(217,45,32,0.18); }
+  .fl-points { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 8px; text-align: left; }
+  .fl-points li { background: #fff; border: 2px solid #111; border-radius: 10px; padding: 10px 14px 10px 40px; font-weight: 800;
+    text-transform: uppercase; font-size: 0.95rem; letter-spacing: 0.02em; position: relative; }
+  .fl-points li::before { content: '\\2713'; position: absolute; left: 14px; color: var(--orange-dark); font-weight: 900; }
   .fl-fine { margin-top: 14px; font-size: 0.82rem; color: #4a4a4a; line-height: 1.5; }
   .fl-fine a { color: var(--orange-dark); font-weight: 700; }
 
@@ -1140,10 +1144,11 @@ DRAIN_SVG = """<svg class="fl-coupon-drain" viewBox="0 0 240 120" aria-hidden="t
 
 
 def flyer_offer(p):
-    c = p['coupon']
-    if c.get('image'):
+    c = p.get('coupon')
+    art = ''
+    if c and c.get('image'):
         art = f'<img src="/images/{e(c["image"])}" alt="{e(fix(c["alt"]))}" width="{c.get("width", 1000)}" height="{c.get("height", 1250)}">'
-    else:
+    elif c:
         art = f"""<div class="fl-coupon" role="img" aria-label="{e(fix(c['alt']))}">
         <div class="fl-coupon-kicker" aria-hidden="true">{e(fix(c['kicker']))}</div>
         <div class="fl-coupon-price" aria-hidden="true"><sup>$</sup>{e(c['price'])}</div>
@@ -1152,17 +1157,22 @@ def flyer_offer(p):
         {DRAIN_SVG}
         <div class="fl-coupon-strip" aria-hidden="true">{e(fix(c['strip']))}</div>
       </div>"""
+    coupon = f'<div class="fl-coupon-wrap">{art}</div>' if art else ''
+    points = ''
+    if p.get('points'):
+        points = '<ul class="fl-points">' + ''.join(f'<li>{e(fix(x))}</li>' for x in p['points']) + '</ul>'
+    terms = (f'<p class="fl-fine">{e(fix(p["terms"]))} <a href="#quote">Or request service online</a></p>'
+             if p.get('terms') else '<p class="fl-fine"><a href="#quote">Or request service online</a></p>')
     h1 = p['h1']
     return f"""
 <section class="fl-sec fl-cream fl-offer" id="offer">
   <div class="container">
     <h1>{e(fix(h1[0]))} <span>{e(fix(h1[1]))}</span></h1>
-    <div class="fl-coupon-wrap">
-      {art}
-    </div>
+    {points}
+    {coupon}
     {call_btn('fl-btn fl-btn-call fl-btn-xl', 30)}
     <p class="fl-alert">{e(fix(p['alert']))}</p>
-    <p class="fl-fine">{e(fix(p['terms']))} <a href="#quote">Or request service online</a></p>
+    {terms}
   </div>
 </section>
 """
@@ -1241,6 +1251,8 @@ def flyer_reviews(d):
 
 
 def flyer_cta(d):
+    promo = (f"<div class=\"fl-form-promo\">{icon('tag', 20)}<span><small>Offer Applied</small>{e(fix(d['promo']))}</span></div>"
+             if d.get('promo') else '')
     return f"""
 <section class="fl-sec fl-cream" id="quote">
   <div class="container fl-cta">
@@ -1253,7 +1265,7 @@ def flyer_cta(d):
     <div class="fl-form">
       <h2>{e(fix(d['form_h']))}</h2>
       <p>{e(fix(d['form_sub']))}</p>
-      <div class="fl-form-promo">{icon('tag', 20)}<span><small>Offer Applied</small>{e(fix(d['promo']))}</span></div>
+      {promo}
       <div class="fl-form-frame">
         {form('final', d['form_h'])}
       </div>
