@@ -80,6 +80,9 @@ line over the hero form (`form_heading`, `form_sub`) and inlines `LP_URGENT_CSS`
 `signs` card with `"call": true` ends in a call link. `/drain-cleaning`'s entry there
 overrides its legacy-scrape copy.
 
+**`/drain-cleaning-now`** (Dec 2026) is a flyer-layout split test of `/drain-cleaning`, styled like
+`/emergency-drain-cleaning` (same red urgent header and call line) with `/drain-cleaning`'s copy.
+
 **Email offer pages** (`/holiday-plumbing-prep`, `/water-heater-checkup`,
 `/plumbing-checkup`, `/refer-a-neighbor`) are built the same way and tracked like
 any paid LP (`LP_GTM_PAGES`), but they're in `EMAIL_SLUGS` in the builder, so they
