@@ -275,7 +275,7 @@ LP_URGENT_CSS = """<style>
     100% { box-shadow: 0 0 0 0 rgba(244,131,31,0); }
   }
   @media (prefers-reduced-motion: reduce) { .btn-emergency { animation: none; } }
-  /* the urgent H1s run longer ("... At Your Door in 60 Minutes or Less."), as on /ga-plumbing-services */
+  /* the urgent H1s run longer ("... At Your Door in Under 45 Minutes."), as on /ga-plumbing-services */
   .hero-lp .hero-content h1 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.15; }
   .hero-lp .hero-form-card .callback-urgency { color: #9a3412; font-weight: 700; margin-bottom: 10px; }
   .hero-lp .hero-form-card .callback-urgency a { color: inherit; text-decoration: underline; }

@@ -1830,11 +1830,11 @@
       "badges": [
         "✓ Same-Day Service",
         "✓ Open 24/7",
-        "✓ 60-Minute Arrival"
+        "✓ Under 45-Min Arrival"
       ],
       "h1_lines": [
         "Drain Backed Up in San Bernardino?",
-        "At Your Door in 60 Minutes or Less."
+        "At Your Door in Under 45 Minutes."
       ],
       "lede": "Sink, tub, toilet or main line clogged? Lincoln Plumbing & Rooter clears it the same day, nights and weekends included, across San Bernardino and the Inland Empire. Call now to get a plumber on the way.",
       "stats": [
@@ -2001,7 +2001,7 @@
     "form_title": "Request a Callback",
     "form_sub": "Leave your info below and our team calls you back.",
     "service_default": "Drain Cleaning / Hydrojetting",
-    "_source": "Matthew, 2026-12-04: rework the live /drain-cleaning Google Ads LP with the urgency of the hand-edited /ga-plumbing-services (60-minute arrival, pulsing call button, 'Prefer a Callback?' form) in the emergency LPs' structure (Do This First block, call links on problem cards). Overrides the legacy-scrape entry.",
-    "_confirm": "'60-Minute Arrival' / 'At Your Door in 60 Minutes or Less' is copied from /ga-plumbing-services; confirm Lincoln can hold that for drain calls across the whole service area. Same-day and 24/7 were already on this page."
+    "_source": "Matthew, 2026-12-04: rework the live /drain-cleaning Google Ads LP with the urgency of the hand-edited /ga-plumbing-services (fast-arrival promise, pulsing call button, 'Prefer a Callback?' form) in the emergency LPs' structure (Do This First block, call links on problem cards). Overrides the legacy-scrape entry.",
+    "_confirm": "'Under 45 minutes at your door' matches /emergency-drain-cleaning: the client's claim as given by Kyle on 2026-12-03, not verified (the older /ga-plumbing-services still says 60 minutes). Confirm dispatch times before relying on it. Same-day and 24/7 were already on this page."
   }
 }
