@@ -24,6 +24,8 @@ LP_GTM_PAGES = {
     # Emergency Google Ads campaign LPs (EMERGENCY_SLUGS in build-legacy-lps.py), Dec 2026.
     'emergency-plumbing', 'pipe-burst', 'water-damage', 'gas-leak-repair',
     'emergency-leak-detection', 'emergency-drain-cleaning',
+    # Flyer-layout split test of /drain-cleaning, Dec 2026.
+    'drain-cleaning-now',
     # Email-campaign offer pages (EMAIL_SLUGS in build-legacy-lps.py). Not in
     # LP_SLUGS, since they show the email line, but tracked like any other LP.
     'holiday-plumbing-prep', 'water-heater-checkup', 'plumbing-checkup', 'refer-a-neighbor',
@@ -43,7 +45,7 @@ def gtm_id(slug=None):
 LP_GTM_TAG_PAGES = {'toilet-overflow', 'ga-plumbing-services',
                     # Emergency campaign LPs: same tag, sent again 2026-11-30.
                     'emergency-plumbing', 'pipe-burst', 'water-damage', 'gas-leak-repair',
-                    'emergency-leak-detection', 'emergency-drain-cleaning'}
+                    'emergency-leak-detection', 'emergency-drain-cleaning', 'drain-cleaning-now'}
 
 
 def gtm_snippet(slug=None):

@@ -2003,5 +2003,131 @@
     "service_default": "Drain Cleaning / Hydrojetting",
     "_source": "Matthew, 2026-12-04: rework the live /drain-cleaning Google Ads LP with the urgency of the hand-edited /ga-plumbing-services (fast-arrival promise, pulsing call button, 'Prefer a Callback?' form) in the emergency LPs' structure (Do This First block, call links on problem cards). Overrides the legacy-scrape entry.",
     "_confirm": "'Under 45 minutes at your door' matches /emergency-drain-cleaning: the client's claim as given by Kyle on 2026-12-03, not verified (the older /ga-plumbing-services still says 60 minutes). Confirm dispatch times before relying on it. Same-day and 24/7 were already on this page."
+  },
+  "drain-cleaning-now": {
+    "slug": "drain-cleaning-now",
+    "layout": "flyer",
+    "urgent_bar": true,
+    "_source": "Matthew, 2026-12-04: a second version of /drain-cleaning in the /emergency-drain-cleaning flyer style, for split-testing against /drain-cleaning. /drain-cleaning's copy (backed-up headline, drain problems, do-this-first steps) on the flyer layout; jobs, reviews and hero art reused from /emergency-drain-cleaning.",
+    "_confirm": "'Under 45 minutes at your door' and '24/7/365' are the client's claims as given by Kyle on 2026-12-03, not verified. hero.image is the AI-generated art from /drain-cleaning-special (van lettering is garbled). 'Since 2021' carried over from /emergency-drain-cleaning.",
+    "title": "Drain Backed Up? Same-Day Drain Cleaning | Lincoln Plumbing",
+    "description": "Drain backed up in San Bernardino? Lincoln Plumbing & Rooter is at your door in under 45 minutes, 24/7/365. Upfront pricing, licensed, insured. Call (909) 765-0236.",
+    "hero": {
+      "image": "lp-drain-special-hero.jpg",
+      "image_position": "center 40%",
+      "alt": "Lincoln Plumbing & Rooter plumbers in front of a service van on a San Bernardino street, with the mountains behind",
+      "sticker": "",
+      "plate": "",
+      "plate_small": ""
+    },
+    "h1": [
+      "Drain Backed Up?",
+      "Here In Under 45 Minutes"
+    ],
+    "alert": "Backing up right now? Stop running water and don't flush, then call. We're open 24/7/365, holidays included.",
+    "services": {
+      "h2": "Drain Problems We Clear Fast",
+      "sub": "Sinks, tubs, toilets and main lines, at homes and businesses across San Bernardino and the Inland Empire.",
+      "items": [
+        "Water backing up into tubs, showers or floor drains",
+        "Overflowing and clogged toilets",
+        "Slow or gurgling sinks and tubs",
+        "Clogs that keep coming back",
+        "Main sewer line clogs",
+        "Hydro jetting",
+        "Camera line inspection",
+        "Kitchen and laundry drain backups",
+        "24/7/365 emergency drain service"
+      ]
+    },
+    "why": {
+      "h2": "Why Inland Empire Homeowners Call Lincoln",
+      "cards": [
+        {
+          "icon": "clock",
+          "title": "24/7/365 Emergency",
+          "body": "Backups don't wait. We answer nights, weekends and holidays, every day of the year."
+        },
+        {
+          "icon": "bolt",
+          "title": "At Your Door In Under 45 Minutes",
+          "body": "A licensed drain plumber headed your way fast, anywhere we serve in San Bernardino and the Inland Empire."
+        },
+        {
+          "icon": "home",
+          "title": "Out To You Same Day",
+          "body": "Same-day appointments for clogged, slow and backed-up drains."
+        },
+        {
+          "icon": "shield",
+          "title": "Licensed & Insured",
+          "body": "California Contractor License #1111400."
+        },
+        {
+          "icon": "card",
+          "title": "Upfront Pricing",
+          "body": "You approve the price before we start. No surprise fees."
+        },
+        {
+          "icon": "home",
+          "title": "Family Owned",
+          "body": "Family owned and operated, serving the Inland Empire since 2021."
+        }
+      ]
+    },
+    "jobs": {
+      "h2": "Real Lincoln Jobs",
+      "tag": "Our work, not stock photos",
+      "items": [
+        {
+          "image": "work-commercial-drain.jpg",
+          "alt": "Lincoln technician clearing a commercial drain",
+          "caption": "Commercial drain clearing"
+        },
+        {
+          "image": "work-kitchen-drain.jpg",
+          "alt": "Lincoln technician working on a kitchen sink drain",
+          "caption": "Kitchen drain repair"
+        },
+        {
+          "image": "gallery-vanity-repair.jpg",
+          "alt": "Lincoln technician repairing a bathroom vanity drain",
+          "caption": "Bathroom vanity drain"
+        }
+      ]
+    },
+    "reviews": {
+      "h2": "What Customers Say",
+      "sub": "5-star reviews from real Lincoln customers",
+      "items": [
+        {
+          "quote": "Lincoln Plumbing quickly responded and made this process easy and affordable. Ivan and Noel are very professional and experienced found the problem right away, and even though I hope i don't need plumbing services again I definitely be calling them.",
+          "who": "Ericka M.",
+          "service": "Clear a clogged or slow drain"
+        },
+        {
+          "quote": "They are extremely professional and very accommodating to our company's needs. They always show up on time and ensure that any issue we may have is resolved. We know that we can depend on them any time and highly recommend their services.",
+          "who": "Angie R.",
+          "service": "Clear a clogged or slow drain"
+        },
+        {
+          "quote": "Really appreciated the customer service the technicians gave. Very easy to communicate and job was finished without any complaints. Thank you Ivan and Noel!!",
+          "who": "Jasmine S.",
+          "service": "Install or replace a bathtub"
+        }
+      ]
+    },
+    "cta": {
+      "h2": "Can't Talk Right Now?",
+      "sub": "Leave your details and we'll call you back. If water is backing up, calling is fastest.",
+      "alert": "Backing up right now? Stop running water and don't flush, then call. We're open 24/7/365, holidays included.",
+      "form_h": "Call Me Back",
+      "form_sub": "Tell us what's going on and we'll call you right back."
+    },
+    "points": [
+      "Out To You Same Day",
+      "Price Before We Start",
+      "Licensed & Insured"
+    ]
   }
 }
