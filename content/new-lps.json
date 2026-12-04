@@ -1820,5 +1820,188 @@
       "At Your Door In Under 45 Minutes",
       "Out To You Same Day"
     ]
+  },
+  "drain-cleaning": {
+    "slug": "drain-cleaning",
+    "legacy_url": "https://www.lincolnplumbingandrooter.com/drain-cleaning/",
+    "title": "Same-Day Drain Cleaning in San Bernardino | Lincoln Plumbing",
+    "description": "Clogged or backed-up drain? Lincoln Plumbing & Rooter clears it same day in San Bernardino and the Inland Empire, 24/7. Licensed and insured. Call 909-765-0236.",
+    "hero": {
+      "badges": [
+        "✓ Same-Day Service",
+        "✓ Open 24/7",
+        "✓ Under 45-Min Arrival"
+      ],
+      "h1_lines": [
+        "Drain Backed Up in San Bernardino?",
+        "At Your Door in Under 45 Minutes."
+      ],
+      "lede": "Sink, tub, toilet or main line clogged? Lincoln Plumbing & Rooter clears it the same day, nights and weekends included, across San Bernardino and the Inland Empire. Call now to get a plumber on the way.",
+      "stats": [
+        {
+          "value": "Same-Day",
+          "label": "Drain Service"
+        },
+        {
+          "value": "24/7",
+          "label": "Emergency Line"
+        },
+        {
+          "value": "5★",
+          "label": "Customer Rated"
+        }
+      ]
+    },
+    "ticker": [
+      "🚰 Drain Cleaning",
+      "⏱️ Same-Day Service",
+      "🚨 Open 24/7",
+      "🚽 Toilets & Main Lines",
+      "💰 Upfront Pricing",
+      "📹 Camera Inspection"
+    ],
+    "signs": {
+      "eyebrow": "Don't Wait On These",
+      "h2": "Drain Problems We Clear Fast",
+      "sub": "If any of this is happening right now, don't wait for it to get worse. Call and we'll get a plumber on the way.",
+      "cards": [
+        {
+          "title": "Water Backing Up",
+          "call": true,
+          "body": "Water coming up in the tub, shower or floor drain usually means the main line is blocked. Stop running water and call."
+        },
+        {
+          "title": "Toilet Overflowing",
+          "call": true,
+          "body": "A clog a plunger won't clear, or a toilet that backs up every time you flush. That's a same-day call."
+        },
+        {
+          "title": "Slow Or Gurgling Drains",
+          "body": "Sinks and tubs that drain slow or gurgle are a clog building up. Clear it now, before it stops completely."
+        },
+        {
+          "title": "Clogs That Keep Coming Back",
+          "body": "If the same drain clogs again and again, we camera the line to see why, then clear it and fix the cause."
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "Backed Up Right Now?",
+      "h2": "Do This First, Then Call Us",
+      "sub": "A minute now keeps dirty water off your floors.",
+      "cards": [
+        {
+          "classes": "compare-card",
+          "title": "While You Wait",
+          "items": [
+            "Stop running water in every sink, tub, shower and washer",
+            "Don't flush any toilet while a drain is backing up",
+            "Skip store-bought drain chemicals: they can damage pipes and burn skin",
+            "Keep kids and pets away from any dirty water"
+          ]
+        },
+        {
+          "classes": "compare-card highlight",
+          "title": "Call Lincoln Plumbing & Rooter",
+          "items": [
+            "Open 24 hours a day, 7 days a week",
+            "Same-day drain service across San Bernardino and the Inland Empire",
+            "Upfront pricing before any work starts",
+            "Licensed and insured, Contractor License #1111400"
+          ]
+        }
+      ]
+    },
+    "how": {
+      "eyebrow": "What Happens Next",
+      "h2": "How It Works",
+      "sub": "",
+      "cards": [
+        {
+          "num": "1",
+          "title": "Call Or Send The Form",
+          "body": "Tell us which drain is clogged and what's happening. We get a plumber headed your way the same day."
+        },
+        {
+          "num": "2",
+          "title": "We Find The Clog",
+          "body": "We snake or camera the line to find what's blocking it and where, before recommending any work."
+        },
+        {
+          "num": "3",
+          "title": "Price First, Then We Clear It",
+          "body": "You get the price before we start. We clear the line, run water to confirm it flows, and show you the work."
+        }
+      ]
+    },
+    "why": {
+      "eyebrow": "Why Lincoln",
+      "h2": "Why Inland Empire Homeowners Call Lincoln",
+      "sub": "",
+      "cards": [
+        {
+          "icon": "⚡",
+          "title": "Same-Day Response",
+          "body": "A backed-up drain can't wait until next week. We answer nights, weekends and holidays."
+        },
+        {
+          "icon": "💵",
+          "title": "Upfront Pricing",
+          "body": "You hear the price before we start. No surprise charges on the invoice."
+        },
+        {
+          "icon": "📋",
+          "title": "Licensed & Insured",
+          "body": "California Contractor License #1111400, fully insured on every job."
+        }
+      ]
+    },
+    "testimonial": {
+      "quote": "\"Clear a Clogged or Slow Drain. Lincoln Plumbing quickly responded and made this process easy and affordable. Ivan and Noel are very professional and experienced, found the problem right away, and even though I hope I don't need plumbing services again, I definitely be calling them.\"",
+      "who": "Ericka M."
+    },
+    "area": {
+      "eyebrow": "Where We Work",
+      "h2": "Same-Day Drain Cleaning Across The Inland Empire",
+      "sub": "Lincoln Plumbing & Rooter clears drains for homes and businesses from our shop on Waterman Ave in San Bernardino.",
+      "chips": [
+        "San Bernardino",
+        "Riverside",
+        "Rancho Cucamonga",
+        "Fontana",
+        "Redlands",
+        "Highland"
+      ]
+    },
+    "quote_cta": {
+      "eyebrow": "Need It Cleared Today?",
+      "h2": "Get Your Drain Cleared Today",
+      "sub": "Calling is fastest: 909-765-0236. Or send the form and our team will call you back."
+    },
+    "form_slots": [
+      "final",
+      "hero"
+    ],
+    "services": {
+      "eyebrow": "",
+      "h2": "",
+      "sub": "",
+      "cards": []
+    },
+    "stats_grid": [],
+    "info_cards": [],
+    "yelp_reviews": [],
+    "platform_links": [],
+    "commitment": {},
+    "final_cta": {},
+    "form_id": "dxqfiiA9bB1OLTNaNnRx",
+    "urgent": true,
+    "call_label": "Call Now: Same-Day Drain Help",
+    "form_heading": "Prefer a Callback?",
+    "form_title": "Request a Callback",
+    "form_sub": "Leave your info below and our team calls you back.",
+    "service_default": "Drain Cleaning / Hydrojetting",
+    "_source": "Matthew, 2026-12-04: rework the live /drain-cleaning Google Ads LP with the urgency of the hand-edited /ga-plumbing-services (fast-arrival promise, pulsing call button, 'Prefer a Callback?' form) in the emergency LPs' structure (Do This First block, call links on problem cards). Overrides the legacy-scrape entry.",
+    "_confirm": "'Under 45 minutes at your door' matches /emergency-drain-cleaning: the client's claim as given by Kyle on 2026-12-03, not verified (the older /ga-plumbing-services still says 60 minutes). Confirm dispatch times before relying on it. Same-day and 24/7 were already on this page."
   }
 }

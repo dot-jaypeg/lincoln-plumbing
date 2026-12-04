@@ -258,6 +258,35 @@ NAV = [('/', 'Home'), ('/services', 'Services'), ('/gallery', 'Gallery'),
        ('/blog/', 'Blog'), ('/about', 'Our Story'), ('/contact', 'Contact')]
 
 
+# Service LPs with "urgent": true in content/new-lps.json (first: /drain-cleaning,
+# Dec 2026) borrow the urgency treatment from the hand-edited
+# /ga-plumbing-services: a pulsing two-line call button in the hero and a
+# "For immediate help, call ..." line over the callback form. Inlined like
+# FLYER_CSS so style.css and the asset hash stay untouched. (URGENT_CSS is the
+# flyer header of /emergency-drain-cleaning, a different thing.)
+LP_URGENT_CSS = """<style>
+  .btn-emergency { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px 34px;
+    animation: lp-pulse-ring 2.2s ease-in-out infinite; }
+  .btn-emergency .btn-cta-text { font-size: 15px; letter-spacing: 1px; }
+  .btn-emergency .btn-phone-number { font-size: 21px; letter-spacing: .5px; text-transform: none; }
+  @keyframes lp-pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(244,131,31,.5); }
+    70% { box-shadow: 0 0 0 12px rgba(244,131,31,0); }
+    100% { box-shadow: 0 0 0 0 rgba(244,131,31,0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn-emergency { animation: none; } }
+  /* the urgent H1s run longer ("... At Your Door in Under 45 Minutes."), as on /ga-plumbing-services */
+  .hero-lp .hero-content h1 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.15; }
+  .hero-lp .hero-form-card .callback-urgency { color: #9a3412; font-weight: 700; margin-bottom: 10px; }
+  .hero-lp .hero-form-card .callback-urgency a { color: inherit; text-decoration: underline; }
+  @media (max-width: 480px) {
+    .btn-emergency { padding: 14px 20px; }
+    .btn-emergency .btn-phone-number { font-size: 18px; }
+  }
+</style>
+"""
+
+
 def head(page):
     slug = page['slug']
     return f'''<!doctype html>
@@ -272,7 +301,7 @@ def head(page):
 <link rel="icon" href="/images/logo.png">
 <link rel="preload" href="/fonts/Inter-Variable.ttf?v={V}" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/css/style.css?v={V}">
-{FLYER_CSS if page.get('layout') == 'flyer' else ''}{tracking.head(slug)}
+{FLYER_CSS if page.get('layout') == 'flyer' else ''}{LP_URGENT_CSS if page.get('urgent') else ''}{tracking.head(slug)}
 </head>
 <body>
 {tracking.body(slug)}'''
@@ -496,12 +525,23 @@ def hero(page, form_slot='hero'):
                     for s in h['stats'])
     formcard = ''
     if form_slot:
+        # "urgent" pages (see LP_URGENT_CSS) put a call-first line above the form,
+        # the way the hand-edited /ga-plumbing-services hero does.
+        urgency = (f'\n        <p class="callback-urgency">For immediate help, call '
+                   f'<a href="{tel()}">{phone()}</a>.</p>') if page.get('urgent') else ''
         formcard = f'''
       <div class="hero-form-card">
-        <h2>{e(opt('form_title', 'Get A Free Quote'))}</h2>
-        <p>Tell us what's going on and our team follows up directly.</p>
+        <h2>{e(opt('form_heading', opt('form_title', 'Get A Free Quote')))}</h2>{urgency}
+        <p>{e(opt('form_sub', '')) or "Tell us what's going on and our team follows up directly."}</p>
         {form(form_slot, opt('form_title', 'Get A Free Quote'), compact=True)}
       </div>'''
+    if page.get('urgent'):
+        call_btn = (f'<a href="{tel()}" class="btn btn-primary btn-emergency">\n'
+                    f'          <span class="btn-cta-text">{e(opt("call_label", "Call Now"))}</span>\n'
+                    f'          <span class="btn-phone-number">{phone()}</span>\n'
+                    f'        </a>')
+    else:
+        call_btn = f'<a href="{tel()}" class="btn btn-primary">Call {phone()}</a>'
     return f'''
 <section class="hero hero-lp">
   <div class="hero-media">
@@ -515,7 +555,7 @@ def hero(page, form_slot='hero'):
       <h1>{h1}</h1>
       {'<p class="lede">' + e(fix(h['lede'])) + '</p>' if h['lede'] else ''}
       <div class="hero-ctas">
-        <a href="{tel()}" class="btn btn-primary">Call {phone()}</a>
+        {call_btn}
         <a href="#quote" class="btn btn-secondary">{e(opt('cta_short', 'Get A Free Quote'))}</a>
       </div>
       {'<div class="hero-stats">' + stats + '</div>' if stats else ''}
@@ -553,9 +593,16 @@ def section_head(d, center=True, dark=False):
 def signs(d):
     if not d.get('cards'):
         return ''
+    # A card with "call": true ends in a call link, like the problem cards on
+    # /ga-plumbing-services.
+    arrow = ('<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" '
+             'stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/>'
+             '<polyline points="12 5 19 12 12 19"/></svg>')
     cards = '\n'.join(f'''        <div class="service-card">
           <h3>{e(fix(c['title']))}</h3>
-          <p>{e(fix(c['body']))}</p>
+          <p>{e(fix(c['body']))}</p>{
+              f'{chr(10)}          <a class="service-link" href="{tel()}">Call {phone()} {arrow}</a>'
+              if c.get('call') else ''}
         </div>''' for c in d['cards'])
     return f'''
 <section class="section-tight bg-soft">
