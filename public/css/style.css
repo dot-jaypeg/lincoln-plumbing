@@ -1405,7 +1405,7 @@ body.page-home.scrolled .nav-toggle { color: inherit; }
 .lp-header-actions { display: flex; align-items: center; gap: 14px; }
 
 .lp-footer { background: var(--black); color: rgba(255,255,255,0.62); padding: 52px 0; text-align: center; }
-.lp-footer img { height: 54px; width: auto; margin-bottom: 22px; }
+.lp-footer img { height: 54px; width: auto; margin: 0 auto 22px; } /* img is display:block site-wide, so text-align can't center it */
 .lp-footer p { font-size: 0.9rem; color: rgba(255,255,255,0.72); }
 .lp-footer a { color: var(--orange-2); font-weight: 700; }
 .lp-footer a:hover { color: var(--white); }
