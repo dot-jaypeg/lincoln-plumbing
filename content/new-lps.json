@@ -1698,6 +1698,7 @@
   "emergency-drain-cleaning": {
     "slug": "emergency-drain-cleaning",
     "layout": "flyer",
+    "urgent_bar": true,
     "_source": "Variant of /drain-cleaning-special (flyer layout) with the $39 offer removed, requested 2026-12-03. Copy follows the enabled keywords of 'AM | LB | Drain Cleaning' (drain cleaning services, drain cleaning companies, drain clearing services near me, drain cleaners near me, clogged toilet, plumbing unclog, toilet unclogging service, plumber for drain cleaning).",
     "_confirm": "'Under 45 minutes at your door' and '24/7/365' are the client's claims as given by Kyle on 2026-12-03, not verified: confirm dispatch times before ads run. hero.image is the AI-generated art from /drain-cleaning-special (van lettering is garbled). 'Since 2021' carried over from the special page. No '#1 rated' sticker (unverified superlative).",
     "title": "Drain Cleaning Services San Bernardino | 24/7 | Lincoln Plumbing",

@@ -1085,7 +1085,9 @@ def call_btn(cls='fl-btn fl-btn-call', size=20):
             f'{PHONE_SVG}</svg>{phone()}</a>')
 
 
-def flyer_top():
+def flyer_top(p=None):
+    if p and p.get('urgent_bar'):
+        return flyer_top_urgent(p)
     return f"""
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="fl-head">
@@ -1103,6 +1105,56 @@ def flyer_top():
   <a href="{tel()}">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{PHONE_SVG}</svg>
     24/7 Emergency: Call {phone()}
+  </a>
+</div>
+"""
+
+
+URGENT_CSS = """<style>
+  .fl-head-u { background: #b00000 !important; border-bottom: 4px solid #ffe600 !important; }
+  .fl-head-u .container { min-height: 70px; }
+  .fl-urgent { flex: 1; text-align: center; color: #fff; font-family: var(--font-heading); font-weight: 700; text-transform: uppercase;
+    font-size: clamp(1.05rem, 2.2vw, 1.6rem); line-height: 1.05; letter-spacing: 0.02em; text-shadow: 0 2px 0 rgba(0,0,0,0.45); }
+  .fl-urgent b { color: #ffe600; }
+  .fl-head-u .fl-btn-call { background: #ffe600; color: #b00000; border-color: #fff; text-shadow: none;
+    box-shadow: 0 0 0 3px #b00000, 0 0 22px rgba(255,230,0,0.9); animation: fl-pulse 1.1s ease-in-out infinite; }
+  .fl-head-u .fl-btn-call:hover { color: #b00000; filter: brightness(1.08); }
+  .mobile-call-bar.mcb-u { background: #d90000; border-top: 4px solid #ffe600; animation: fl-flash 1.1s ease-in-out infinite; }
+  .mobile-call-bar.mcb-u a { flex-direction: column; gap: 2px; padding: 10px 8px; font-family: var(--font-heading); font-size: 1.15rem;
+    text-transform: uppercase; line-height: 1.05; text-align: center; text-shadow: 0 2px 0 rgba(0,0,0,0.45); }
+  .mobile-call-bar.mcb-u a small { color: #ffe600; font-size: 0.92em; letter-spacing: 0.03em; }
+  .mobile-call-bar.mcb-u a span.mcb-num { font-size: 1.5rem; }
+  @keyframes fl-pulse { 50% { transform: scale(1.06); } }
+  @keyframes fl-flash { 50% { background: #8f0000; } }
+  @media (max-width: 900px) {
+    .fl-head-u .container { flex-wrap: wrap; justify-content: center; padding-top: 6px; padding-bottom: 6px; min-height: 0; gap: 6px; }
+    .fl-head-u img { height: 40px; }
+    .fl-urgent { order: 3; flex-basis: 100%; font-size: 1.05rem; }
+    .fl-head-u .fl-head-actions .fl-btn-dark { display: none; }
+    .fl-head-u .fl-btn-call { padding: 8px 14px; min-height: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fl-head-u .fl-btn-call, .mobile-call-bar.mcb-u { animation: none; } }
+</style>"""
+
+
+def flyer_top_urgent(p):
+    return f"""{URGENT_CSS}
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="fl-head fl-head-u">
+  <div class="container">
+    <img src="/images/logo.png" alt="Lincoln Plumbing &amp; Rooter">
+    <div class="fl-urgent">24/7/365 Emergency &middot; <b>At Your Door In Under 45 Minutes</b></div>
+    <div class="fl-head-actions">
+      {call_btn()}
+      <a href="#quote" class="fl-btn fl-btn-dark">Get A Free Quote</a>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-call-bar mcb-u">
+  <a href="{tel()}">
+    <small>24/7/365 &middot; At your door in under 45 min</small>
+    <span class="mcb-num">Tap to call {phone()}</span>
   </a>
 </div>
 """
@@ -1277,7 +1329,7 @@ def flyer_cta(d):
 
 
 def build_flyer(p):
-    return [flyer_top(), '\n<main id="main" class="fl">',
+    return [flyer_top(p), '\n<main id="main" class="fl">',
             flyer_hero(p), flyer_offer(p), flyer_services(p['services']),
             flyer_why(p['why']), flyer_jobs(p['jobs']), flyer_reviews(p['reviews']),
             flyer_cta(p['cta'])]
