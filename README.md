@@ -73,6 +73,13 @@ GoodLeap band. They're in `EMERGENCY_SLUGS`, so they cross-link each other, and 
 `LP_OWN_LINE`, so they show the LP line as (909) 765-0236 with a `tel:+1` link. Their Google
 Ads keywords, ads and settings are in `content/ads/` (`emergency-campaigns.md`).
 
+**Urgent service LPs** (first: `/drain-cleaning`, Dec 2026) carry the urgency of the
+hand-edited `/ga-plumbing-services`. `"urgent": true` in `content/new-lps.json` gives a
+pulsing two-line call button (`call_label` + the number), a "For immediate help, call"
+line over the hero form (`form_heading`, `form_sub`) and inlines `LP_URGENT_CSS`. A
+`signs` card with `"call": true` ends in a call link. `/drain-cleaning`'s entry there
+overrides its legacy-scrape copy.
+
 **Email offer pages** (`/holiday-plumbing-prep`, `/water-heater-checkup`,
 `/plumbing-checkup`, `/refer-a-neighbor`) are built the same way and tracked like
 any paid LP (`LP_GTM_PAGES`), but they're in `EMAIL_SLUGS` in the builder, so they
