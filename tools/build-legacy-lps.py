@@ -50,7 +50,7 @@ LP_OWN_LINE = {
 # for (2026-11-30), with an E.164 tel: link.
 LP_OWN_LINE.update({s: ('(909) 765-0236', 'tel:+19097650236') for s in (
     'emergency-plumbing', 'pipe-burst', 'water-damage', 'gas-leak-repair',
-    'emergency-leak-detection')})
+    'emergency-leak-detection', 'emergency-drain-cleaning')})
 
 # The old organic drain-cleaning page is kept as an ad landing page (Lincoln
 # Drains, 2026-12-03), so it shows the call-tracking line instead of the main
@@ -116,6 +116,7 @@ META = {
     'water-damage':                ('Water Damage', 'work-bathroom-vanity.jpg'),
     'gas-leak-repair':             ('Gas Leak Repair', 'van-warehouse.jpg'),
     'emergency-leak-detection':    ('Emergency Leak Detection', 'work-attic-access.jpg'),
+    'emergency-drain-cleaning':    ('Emergency Drain Cleaning', 'work-kitchen-drain.jpg'),
     # Email-campaign offer pages (content/new-lps.json). Not paid LPs: see EMAIL_SLUGS.
     'holiday-plumbing-prep':       ('Holiday Plumbing Prep', 'lp-holiday-prep.jpg'),
     'water-heater-checkup':        ('Water Heater Checkup', 'lp-water-heater-checkup.jpg'),
@@ -135,7 +136,7 @@ EMAIL_TEL = 'tel:+19097669716'
 # The emergency campaign LPs (Dec 2026). They cross-link each other first, then
 # the closest service LPs, and run on the shared LP_PHONE call-tracking line.
 EMERGENCY_SLUGS = ['emergency-plumbing', 'pipe-burst', 'water-damage', 'gas-leak-repair',
-                   'emergency-leak-detection']
+                   'emergency-leak-detection', 'emergency-drain-cleaning']
 EMERGENCY_LINKS = EMERGENCY_SLUGS + ['ga-water-heater', 'drain-cleaning', 'ga-plumbing-services']
 # the eight service LPs, in the order they cross-link each other
 SERVICE_SLUGS = ['ga-plumbing-services', 'drain-cleaning', 'hydrojetting', 'sewer-lines',
