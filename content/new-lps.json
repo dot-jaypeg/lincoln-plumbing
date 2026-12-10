@@ -1699,10 +1699,13 @@
     "slug": "emergency-drain-cleaning",
     "layout": "flyer",
     "urgent_bar": true,
+    "urgent_text": "Under 60 Minutes",
+    "urgent_mobile": "under 60 min",
+    "service_labels": {"Drain Cleaning / Hydrojetting": "Drain Clearing / Hydrojetting"},
     "_source": "Variant of /drain-cleaning-special (flyer layout) with the $39 offer removed, requested 2026-12-03. Copy follows the enabled keywords of 'AM | LB | Drain Cleaning' (drain cleaning services, drain cleaning companies, drain clearing services near me, drain cleaners near me, clogged toilet, plumbing unclog, toilet unclogging service, plumber for drain cleaning).",
-    "_confirm": "'Under 45 minutes at your door' and '24/7/365' are the client's claims as given by Kyle on 2026-12-03, not verified: confirm dispatch times before ads run. hero.image is the AI-generated art from /drain-cleaning-special (van lettering is garbled). 'Since 2021' carried over from the special page. No '#1 rated' sticker (unverified superlative).",
-    "title": "Drain Cleaning Services San Bernardino | 24/7 | Lincoln Plumbing",
-    "description": "Drain cleaning services in San Bernardino and the Inland Empire. 24/7/365 emergency service, out to you same day, at your door in under 45 minutes. Call Lincoln Plumbing & Rooter.",
+    "_confirm": "'Under 60 minutes' (under 45 until the 2026-12-10 ad wording change) and '24/7/365' are the client's claims as given by Kyle on 2026-12-03, not verified: confirm dispatch times before ads run. hero.image is the AI-generated art from /drain-cleaning-special (van lettering is garbled). 'Since 2021' carried over from the special page. No '#1 rated' sticker (unverified superlative).",
+    "title": "Clogged Drain Service San Bernardino | 24/7 | Lincoln Plumbing",
+    "description": "Clogged drain service in San Bernardino and the Inland Empire. 24/7/365 emergency service, out to you same day, at your door in under 60 minutes. Call Lincoln Plumbing & Rooter.",
     "hero": {
       "image": "lp-drain-special-hero.jpg",
       "image_position": "center 40%",
@@ -1712,15 +1715,15 @@
       "plate_small": ""
     },
     "h1": [
-      "Drain Cleaning Services",
+      "Clogged Drain Service",
       "Out To You Same Day"
     ],
     "alert": "Drain backing up right now? Call any time. Emergency drain service is open 24/7/365, holidays included.",
     "services": {
-      "h2": "Drain Cleaning Services",
+      "h2": "Drain Clearing Services",
       "sub": "Drain cleaners near you, for clogs big and small, at homes and businesses.",
       "items": [
-        "Drain cleaning",
+        "Drain service",
         "Drain clearing",
         "Clogged toilet and toilet unclogging",
         "Clogged kitchen sinks, tubs and showers",
@@ -1732,7 +1735,7 @@
       ]
     },
     "why": {
-      "h2": "Why Choose Lincoln For Drain Cleaning?",
+      "h2": "Why Choose Lincoln For Drain Service?",
       "cards": [
         {
           "icon": "clock",
@@ -1741,7 +1744,7 @@
         },
         {
           "icon": "bolt",
-          "title": "At Your Door In Under 45 Minutes",
+          "title": "Under 60 Minutes",
           "body": "A licensed drain plumber headed your way fast, anywhere we serve in San Bernardino and the Inland Empire."
         },
         {
@@ -1817,7 +1820,7 @@
     },
     "points": [
       "24/7/365 Emergency Service",
-      "At Your Door In Under 45 Minutes",
+      "Under 60 Minutes",
       "Out To You Same Day"
     ]
   },
