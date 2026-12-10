@@ -207,7 +207,13 @@ def form(slot, title, compact=False, source=None):
                 f' aria-describedby="{p}-{name}-err"{r}{extra}>')
 
     pick = opt('service_default', '')
-    opts = ''.join(f'<option{" selected" if o == pick else ""}>{e(o)}</option>' for o in SERVICES)
+    # service_labels: per-page visible text for an option; the value sent stays the SERVICES name.
+    labels = opt('service_labels', {})
+    def option(o):
+        val = f' value="{e(o)}"' if o in labels else ''
+        sel = ' selected' if o == pick else ''
+        return f'<option{val}{sel}>{e(labels.get(o, o))}</option>'
+    opts = ''.join(option(o) for o in SERVICES)
     fields = ''.join([
         field('first_name', 'First name', inp('first_name', 'text', 'given-name')),
         field('last_name', 'Last name', inp('last_name', 'text', 'family-name')),
@@ -1192,7 +1198,7 @@ def flyer_top_urgent(p):
 <header class="fl-head fl-head-u">
   <div class="container">
     <img src="/images/logo.png" alt="Lincoln Plumbing &amp; Rooter">
-    <div class="fl-urgent">24/7/365 Emergency &middot; <b>At Your Door In Under 45 Minutes</b></div>
+    <div class="fl-urgent">24/7/365 Emergency &middot; <b>{opt('urgent_text', 'At Your Door In Under 45 Minutes')}</b></div>
     <div class="fl-head-actions">
       {call_btn()}
       <a href="#quote" class="fl-btn fl-btn-dark">Get A Free Quote</a>
@@ -1202,7 +1208,7 @@ def flyer_top_urgent(p):
 
 <div class="mobile-call-bar mcb-u">
   <a href="{tel()}">
-    <small>24/7/365 &middot; At your door in under 45 min</small>
+    <small>24/7/365 &middot; {opt('urgent_mobile', 'At your door in under 45 min')}</small>
     <span class="mcb-num">Tap to call {phone()}</span>
   </a>
 </div>
